@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Ibrahim Khalilullah</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --text: #e8e4dc;
+    --muted: #5a5a5a;
+    --accent: #c9b99a;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 24px 60px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .role {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .bio {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 56px;
+    max-width: 460px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 64px;
+  }
+
+  .link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .link-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .link-item:hover { color: var(--accent); }
+  .link-item:hover .arrow { transform: translateX(4px); color: var(--accent); }
+  .link-item:hover .link-icon svg { fill: var(--accent); }
+
+  .link-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .link-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--muted);
+    transition: fill 0.2s;
+  }
+
+  .link-name { font-size: 13px; letter-spacing: 0.04em; }
+  .link-handle { font-size: 11px; color: var(--muted); }
+
+  .arrow {
+    font-size: 16px;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .footer {
+    margin-top: 60px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <p class="tag">Personal Page</p>
+
+  <h1>Mohammad Ibrahim<br>Khalilullah</h1>
+  <p class="role">Student &nbsp;&middot;&nbsp; Designer</p>
+
+  <div class="divider"></div>
+
+  <!-- ✏️ EDIT YOUR BIO HERE -->
+  <p class="bio">
+    Crafting thoughtful design experiences from Dhaka. Interested in the intersection of aesthetics and usability — always learning, always building.
+  </p>
+
+  <p class="section-label">Connect</p>
+
+  <div class="links">
+
+    <!-- =============================================
+         HOW TO ADD / EDIT LINKS
+         =============================================
+         Each link block looks like this:
+
+         <a class="link-item" href="YOUR_LINK_HERE" target="_blank">
+           <div class="link-left">
+             <div class="link-icon">
+               PASTE AN SVG ICON HERE
+             </div>
+             <div>
+               <div class="link-name">Platform Name</div>
+               <div class="link-handle">your-username</div>
+             </div>
+           </div>
+           <span class="arrow">→</span>
+         </a>
+
+         To DELETE a link: remove the entire <a>...</a> block.
+         To ADD a link: copy one block below and paste it, then edit.
+         ============================================= -->
+
+    <!-- LINKEDIN — ✏️ Replace YOUR-HANDLE with your LinkedIn username -->
+    <a class="link-item" href="https://linkedin.com/in/YOUR-HANDLE" target="_blank">
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div>
+          <div class="link-name">LinkedIn</div>
+          <div class="link-handle">YOUR-HANDLE</div>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- INSTAGRAM — ✏️ Replace YOUR-HANDLE with your Instagram username -->
+    <a class="link-item" href="https://instagram.com/YOUR-HANDLE" target="_blank">
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div>
+          <div class="link-name">Instagram</div>
+          <div class="link-handle">YOUR-HANDLE</div>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- BEHANCE — ✏️ Replace YOUR-HANDLE with your Behance username -->
+    <a class="link-item" href="https://behance.net/YOUR-HANDLE" target="_blank">
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-.16 1.35-.49.36-1.05.62-1.69.78-.63.17-1.31.25-2.01.25H0V4.51h6.938v-.007zM16.94 4.5h6.12V6h-6.12V4.5zM3.545 10.042h2.767c.68 0 1.22-.15 1.63-.46.406-.3.61-.78.61-1.43 0-.36-.067-.66-.2-.9-.13-.24-.31-.43-.53-.58-.22-.14-.48-.24-.77-.3-.29-.06-.6-.09-.93-.09H3.545v3.76zm0 5.77h3.14c.35 0 .68-.04.99-.11.31-.07.58-.19.81-.35.22-.16.4-.37.53-.63.13-.26.19-.59.19-.97 0-.77-.22-1.32-.66-1.65-.44-.33-1.02-.49-1.75-.49H3.545v4.2zM21.37 16.04c.427.42.66 1.02.66 1.8H15.3c.03.8.29 1.42.78 1.85.49.44 1.1.66 1.83.66.52 0 .98-.12 1.37-.37.39-.25.64-.51.75-.78h2.55c-.4 1.22-1.01 2.1-1.83 2.62-.82.53-1.81.79-2.97.79-1.26 0-2.38-.39-3.36-1.17-.99-.78-1.48-1.97-1.48-3.56 0-1.52.47-2.7 1.42-3.56.95-.85 2.09-1.28 3.44-1.28 1.34 0 2.37.37 3.14 1.12h.01zm-3.56-.91c-.65 0-1.2.18-1.64.55-.44.37-.7.88-.78 1.53h4.7c-.04-.66-.27-1.17-.68-1.54-.42-.37-.95-.54-1.59-.54z"/></svg>
+        </div>
+        <div>
+          <div class="link-name">Behance</div>
+          <div class="link-handle">YOUR-HANDLE</div>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- EMAIL — ✏️ Replace your@email.com with your real email -->
+    <a class="link-item" href="mailto:your@email.com">
+      <div class="link-left">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div>
+          <div class="link-name">Email</div>
+          <div class="link-handle">your@email.com</div>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- =============================================
+         ➕ COPY THIS BLOCK TO ADD A NEW LINK
+         =============================================
+    <a class="link-item" href="https://YOUR-LINK" target="_blank">
+      <div class="link-left">
+        <div class="link-icon">
+          PASTE SVG ICON HERE (get free icons from simpleicons.org)
+        </div>
+        <div>
+          <div class="link-name">Platform Name</div>
+          <div class="link-handle">your-username</div>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    ============================================= -->
+
+  </div>
+
+  <p class="footer">&copy; 2026 &nbsp;&middot;&nbsp; Mohammad Ibrahim Khalilullah</p>
+
+</div>
+</body>
+</html>
