@@ -18,6 +18,9 @@
     var open = mobileMenu.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    /* Menu is display:none until opened, so its refraction map can only
+       be sized now; buildGlass caches by size, later opens are free. */
+    if (open) buildGlass();
   });
 
   mobileMenu.addEventListener("click", function (e) {
@@ -46,19 +49,23 @@
     CSS.supports("backdrop-filter", "url(#glassNav)");
   var navEl = document.querySelector(".nav");
 
-  function glassMap(w, h, depth, scale) {
+  function glassMap(w, h, depth, scale, rad) {
     var c = document.createElement("canvas");
     c.width = w; c.height = h;
     var ctx = c.getContext("2d");
     var img = ctx.createImageData(w, h);
     var d = img.data;
-    var r = h / 2;
+    /* Corner radius; default h/2 = pill (nav/lens). The mobile menu
+       passes its 20px radius for a rounded-rect panel. depth must stay
+       <= rad so the bend reaches zero at the inner rim boundary. */
+    var r = rad || h / 2;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
-        /* Closest point on the pill's centre spine, then signed distance
-           to the rim: 0 at the edge, negative inside. */
+        /* Closest point on the inner rect (pill: centre spine), then
+           signed distance to the rim: 0 at the edge, negative inside. */
         var sx = Math.max(r, Math.min(w - r, x));
-        var vx = x - sx, vy = y - r;
+        var sy = Math.max(r, Math.min(h - r, y));
+        var vx = x - sx, vy = y - sy;
         var dist = Math.sqrt(vx * vx + vy * vy) || 0.0001;
         var inside = r - dist;
         var t = Math.max(0, Math.min(1, inside / depth));
@@ -78,7 +85,7 @@
     return c.toDataURL();
   }
 
-  function applyGlass(el, mapId, dispId, depth, scale) {
+  function applyGlass(el, mapId, dispId, depth, scale, rad) {
     var w = Math.round(el.getBoundingClientRect().width);
     var h = Math.round(el.getBoundingClientRect().height);
     if (!w || !h) return;
@@ -91,7 +98,7 @@
     fe.setAttribute("width", w);
     fe.setAttribute("height", h);
     disp.setAttribute("scale", scale);
-    fe.setAttribute("href", glassMap(w, h, depth, scale));
+    fe.setAttribute("href", glassMap(w, h, depth, scale, rad));
   }
 
   function buildGlass() {
@@ -100,6 +107,11 @@
     applyGlass(navEl, "glassNavMap", "glassNavDisp", small ? 14 : 20, small ? 20 : 26);
     if (lens.style.width) {
       applyGlass(lens, "glassLensMap", "glassLensDisp", 13, 18);
+    }
+    /* Mobile menu panel: only measurable while open; the toggle handler
+       calls buildGlass on open, resize debounce covers size changes. */
+    if (mobileMenu.classList.contains("open")) {
+      applyGlass(mobileMenu, "glassMenuMap", "glassMenuDisp", 18, 28, 20);
     }
   }
 

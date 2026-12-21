@@ -123,14 +123,33 @@ html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) sa
 .bloom{top:50%;height:62px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(88,166,255,.07),rgba(88,166,255,0) 70%);
   filter:blur(6px);transition:transform .42s var(--sp),width .42s var(--sp),opacity .3s}
-.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.10);
+/* Hamburger button: same clear liquid glass as the nav/menu, frosted
+   (small circle, no refraction map needed). */
+.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.10),
+    0 2px 8px rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(8px) saturate(1.6) brightness(1.08);
+  backdrop-filter:blur(8px) saturate(1.6) brightness(1.08);
   color:var(--tx);cursor:pointer;border-radius:50%;justify-content:center;align-items:center;
   width:44px;height:44px;flex:none}
-.mbtn svg{width:20px;height:20px}
-.mmenu{display:none;position:relative;max-width:1080px;margin:8px auto 0;border-radius:20px;padding:8px}
+.mbtn svg{width:20px;height:20px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+/* Mobile menu: fully transparent liquid glass (macOS Control Center
+   style) — clearer fill than the nav, content visible through, thin
+   soft rim; Chromium refracts via #glassMenu, others clear frosted. */
+.mmenu{display:none;position:relative;max-width:1080px;margin:8px auto 0;border-radius:20px;padding:8px;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 42%,rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(11px) saturate(1.7) brightness(1.08);
+  backdrop-filter:blur(11px) saturate(1.7) brightness(1.08)}
+html.refract .mmenu{backdrop-filter:url(#glassMenu) blur(2.5px) saturate(1.75) brightness(1.09) contrast(1.02)}
+/* Diagonal sheen + bottom inner glow, above backdrop, below links */
+.mmenu::before,.mmenu::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.mmenu::before{background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
+.mmenu::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
 .mmenu.open{display:block}
-.mmenu a{display:flex;color:var(--mut);text-decoration:none;border-radius:14px;align-items:center;
-  min-height:48px;padding:8px 14px}
+.mmenu a{display:flex;position:relative;z-index:1;color:#dbe6f2;text-decoration:none;border-radius:14px;align-items:center;
+  min-height:48px;padding:8px 14px;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .mmenu a.on{background:rgba(255,255,255,.14);color:var(--tx)}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
 
@@ -306,16 +325,21 @@ footer{border-top:1px solid var(--bd);background:var(--bg2);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .nav,.mmenu{background:rgba(18,18,18,.88)}
+  .mbtn{background:rgba(255,255,255,.08)}
 }
-html.sd .nav,html.sd .mmenu,html.sd .lens{
+html.sd .nav,html.sd .mmenu,html.sd .lens,html.sd .mbtn{
   -webkit-backdrop-filter:none;backdrop-filter:none}
 html.sd .nav,html.sd .mmenu{background:rgba(18,18,18,.94)}
-html.sd .nav::before,html.sd .nav::after{display:none}
+html.sd .mbtn{background:rgba(255,255,255,.08)}
+html.sd .nav::before,html.sd .nav::after,
+html.sd .mmenu::before,html.sd .mmenu::after{display:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   .nav,.mmenu{background:rgba(13,17,23,.86);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  html.refract .nav{backdrop-filter:blur(12px)}
-  .nav::before,.nav::after{display:none}
+  html.refract .nav,html.refract .mmenu{backdrop-filter:blur(12px)}
+  .mbtn{background:rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .nav::before,.nav::after,.mmenu::before,.mmenu::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
