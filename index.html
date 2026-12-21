@@ -1,279 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohammad Ibrahim Khalilullah</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #0a0a0a;
-    --surface: #111111;
-    --border: #1e1e1e;
-    --text: #e8e4dc;
-    --muted: #5a5a5a;
-    --accent: #c9b99a;
-    --serif: 'DM Serif Display', serif;
-    --mono: 'DM Mono', monospace;
-  }
-
-  html, body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    min-height: 100vh;
-    font-size: 14px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 80px 24px 60px;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 560px;
-  }
-
-  .tag {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-
-  h1 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-
-  .role {
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 40px;
-  }
-
-  .divider {
-    width: 40px;
-    height: 1px;
-    background: var(--border);
-    margin-bottom: 40px;
-  }
-
-  .bio {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.9;
-    margin-bottom: 56px;
-    max-width: 460px;
-  }
-
-  .section-label {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-bottom: 64px;
-  }
-
-  .link-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    color: var(--text);
-    transition: color 0.2s;
-  }
-
-  .link-item:first-child {
-    border-top: 1px solid var(--border);
-  }
-
-  .link-item:hover { color: var(--accent); }
-  .link-item:hover .arrow { transform: translateX(4px); color: var(--accent); }
-  .link-item:hover .link-icon svg { fill: var(--accent); }
-
-  .link-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .link-icon {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .link-icon svg {
-    width: 14px;
-    height: 14px;
-    fill: var(--muted);
-    transition: fill 0.2s;
-  }
-
-  .link-name { font-size: 13px; letter-spacing: 0.04em; }
-  .link-handle { font-size: 11px; color: var(--muted); }
-
-  .arrow {
-    font-size: 16px;
-    color: var(--muted);
-    transition: transform 0.2s, color 0.2s;
-  }
-
-  .footer {
-    margin-top: 60px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Portfolio of MD Ibrahim Khalilullah (Ibrahimdalxa) — web developer. JavaScript, HTML, CSS, Kotlin. Creator of LinkExtractor and Volume Toggle.">
+  <meta name="theme-color" content="#06090f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MD Ibrahim Khalilullah — Web Developer">
+  <meta property="og:description" content="Web developer — JavaScript, HTML, CSS, Kotlin. LinkExtractor, Volume Toggle and more, open on GitHub.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/210072559?v=4">
+  <meta property="og:url" content="https://github.com/Ibrahimdalxa">
+  <title>MD Ibrahim Khalilullah — Web Developer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://avatars.githubusercontent.com">
+  <link rel="preconnect" href="https://api.github.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Design: Antigravity Spatial UI + Unslop structure -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="container">
+  <a class="skip" href="#main">Skip to main content</a>
 
-  <p class="tag">Personal Page</p>
-
-  <h1>Mohammad Ibrahim<br>Khalilullah</h1>
-  <p class="role">Student &nbsp;&middot;&nbsp; Designer</p>
-
-  <div class="divider"></div>
-
-  <!-- ✏️ EDIT YOUR BIO HERE -->
-  <p class="bio">
-    Crafting thoughtful design experiences from Dhaka. Interested in the intersection of aesthetics and usability — always learning, always building.
-  </p>
-
-  <p class="section-label">Connect</p>
-
-  <div class="links">
-
-    <!-- =============================================
-         HOW TO ADD / EDIT LINKS
-         =============================================
-         Each link block looks like this:
-
-         <a class="link-item" href="YOUR_LINK_HERE" target="_blank">
-           <div class="link-left">
-             <div class="link-icon">
-               PASTE AN SVG ICON HERE
-             </div>
-             <div>
-               <div class="link-name">Platform Name</div>
-               <div class="link-handle">your-username</div>
-             </div>
-           </div>
-           <span class="arrow">→</span>
-         </a>
-
-         To DELETE a link: remove the entire <a>...</a> block.
-         To ADD a link: copy one block below and paste it, then edit.
-         ============================================= -->
-
-    <!-- LINKEDIN — ✏️ Replace YOUR-HANDLE with your LinkedIn username -->
-    <a class="link-item" href="https://linkedin.com/in/YOUR-HANDLE" target="_blank">
-      <div class="link-left">
-        <div class="link-icon">
-          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </div>
-        <div>
-          <div class="link-name">LinkedIn</div>
-          <div class="link-handle">YOUR-HANDLE</div>
-        </div>
-      </div>
-      <span class="arrow">→</span>
-    </a>
-
-    <!-- INSTAGRAM — ✏️ Replace YOUR-HANDLE with your Instagram username -->
-    <a class="link-item" href="https://instagram.com/YOUR-HANDLE" target="_blank">
-      <div class="link-left">
-        <div class="link-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </div>
-        <div>
-          <div class="link-name">Instagram</div>
-          <div class="link-handle">YOUR-HANDLE</div>
-        </div>
-      </div>
-      <span class="arrow">→</span>
-    </a>
-
-    <!-- BEHANCE — ✏️ Replace YOUR-HANDLE with your Behance username -->
-    <a class="link-item" href="https://behance.net/YOUR-HANDLE" target="_blank">
-      <div class="link-left">
-        <div class="link-icon">
-          <svg viewBox="0 0 24 24"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-.16 1.35-.49.36-1.05.62-1.69.78-.63.17-1.31.25-2.01.25H0V4.51h6.938v-.007zM16.94 4.5h6.12V6h-6.12V4.5zM3.545 10.042h2.767c.68 0 1.22-.15 1.63-.46.406-.3.61-.78.61-1.43 0-.36-.067-.66-.2-.9-.13-.24-.31-.43-.53-.58-.22-.14-.48-.24-.77-.3-.29-.06-.6-.09-.93-.09H3.545v3.76zm0 5.77h3.14c.35 0 .68-.04.99-.11.31-.07.58-.19.81-.35.22-.16.4-.37.53-.63.13-.26.19-.59.19-.97 0-.77-.22-1.32-.66-1.65-.44-.33-1.02-.49-1.75-.49H3.545v4.2zM21.37 16.04c.427.42.66 1.02.66 1.8H15.3c.03.8.29 1.42.78 1.85.49.44 1.1.66 1.83.66.52 0 .98-.12 1.37-.37.39-.25.64-.51.75-.78h2.55c-.4 1.22-1.01 2.1-1.83 2.62-.82.53-1.81.79-2.97.79-1.26 0-2.38-.39-3.36-1.17-.99-.78-1.48-1.97-1.48-3.56 0-1.52.47-2.7 1.42-3.56.95-.85 2.09-1.28 3.44-1.28 1.34 0 2.37.37 3.14 1.12h.01zm-3.56-.91c-.65 0-1.2.18-1.64.55-.44.37-.7.88-.78 1.53h4.7c-.04-.66-.27-1.17-.68-1.54-.42-.37-.95-.54-1.59-.54z"/></svg>
-        </div>
-        <div>
-          <div class="link-name">Behance</div>
-          <div class="link-handle">YOUR-HANDLE</div>
-        </div>
-      </div>
-      <span class="arrow">→</span>
-    </a>
-
-    <!-- EMAIL — ✏️ Replace your@email.com with your real email -->
-    <a class="link-item" href="mailto:your@email.com">
-      <div class="link-left">
-        <div class="link-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </div>
-        <div>
-          <div class="link-name">Email</div>
-          <div class="link-handle">your@email.com</div>
-        </div>
-      </div>
-      <span class="arrow">→</span>
-    </a>
-
-    <!-- =============================================
-         ➕ COPY THIS BLOCK TO ADD A NEW LINK
-         =============================================
-    <a class="link-item" href="https://YOUR-LINK" target="_blank">
-      <div class="link-left">
-        <div class="link-icon">
-          PASTE SVG ICON HERE (get free icons from simpleicons.org)
-        </div>
-        <div>
-          <div class="link-name">Platform Name</div>
-          <div class="link-handle">your-username</div>
-        </div>
-      </div>
-      <span class="arrow">→</span>
-    </a>
-    ============================================= -->
-
+  <!-- Spatial ambient background layers -->
+  <div class="cosmos" aria-hidden="true">
+    <div class="grid-plane"></div>
+    <div class="orb orb-1" data-parallax="0.18"></div>
+    <div class="orb orb-2" data-parallax="-0.14"></div>
+    <div class="orb orb-3" data-parallax="0.1"></div>
   </div>
 
-  <p class="footer">&copy; 2026 &nbsp;&middot;&nbsp; Mohammad Ibrahim Khalilullah</p>
+  <header class="hwrap">
+    <div class="nav">
+      <a class="brand" href="#home">
+        <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=96" alt="" width="32" height="32">
+        <span>
+          <b data-gh-name>MD Ibrahim Khalilullah</b>
+          <span>@Ibrahimdalxa</span>
+        </span>
+      </a>
+      <nav class="pnav" aria-label="Primary">
+        <span class="bloom" id="navBloom" aria-hidden="true"></span>
+        <span class="lens" id="navLens" aria-hidden="true"></span>
+        <ul class="nlinks" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mbtn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mmenu" id="mobileMenu" aria-label="Mobile">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">GitHub profile</a>
+    </nav>
+  </header>
 
-</div>
+  <main id="main">
+    <div class="hero" id="home">
+      <div class="wrap hgrid">
+        <div class="hcopy">
+          <p class="status hero-stagger"><span class="dot"></span>Open source on GitHub</p>
+          <h1 id="heroName" class="hero-stagger">MD Ibrahim Khalilullah</h1>
+          <p class="role hero-stagger">Web developer <span class="mono">— JavaScript · HTML · CSS · Kotlin</span></p>
+          <p class="lede hero-stagger">I build practical tools for the web and Android. Current focus is <strong>LinkExtractor</strong>, a tool that scans a webpage and lets you filter, download or copy its files. Everything I ship is open source on GitHub.</p>
+          <div class="hact hero-stagger">
+            <a class="btn bp" href="#projects">View projects</a>
+            <a class="btn bg" href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">GitHub profile</a>
+          </div>
+          <div class="hmeta hero-stagger">
+            <span>On GitHub since <span data-gh-joined>May 2025</span></span>
+            <span>·</span>
+            <span>100% Open Source</span>
+          </div>
+        </div>
+
+        <div class="hvis hero-stagger">
+          <div class="avatar-stage" data-tilt="10">
+            <div class="avatar-ring" aria-hidden="true"></div>
+            <div class="avatar-card glass-surface">
+              <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=400" alt="Portrait of MD Ibrahim Khalilullah" width="400" height="400" fetchpriority="high">
+              <div class="float-badge fb-top" aria-hidden="true">
+                <span class="ldot dj"></span> LinkExtractor
+              </div>
+              <div class="float-badge fb-bot" aria-hidden="true">
+                <span class="ldot dk"></span> Kotlin · v1.0.0
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="GitHub statistics">
+      <div class="wrap">
+        <div class="sgrid">
+          <div class="stat glass-tile reveal-stagger">
+            <b data-gh-repo-count>11</b>
+            <span>Public repositories</span>
+          </div>
+          <div class="stat glass-tile reveal-stagger">
+            <b>4</b>
+            <span>Languages — JS, Kotlin, HTML, CSS</span>
+          </div>
+          <div class="stat glass-tile reveal-stagger">
+            <b data-gh-joined-stat>May 2025</b>
+            <span>Joined GitHub</span>
+          </div>
+          <div class="stat glass-tile reveal-stagger">
+            <b>v1.0.0</b>
+            <span>Volume Toggle release, Dec 2026</span>
+          </div>
+        </div>
+        <div class="livebar">
+          <p class="live" id="liveIndicator"><span class="dot"></span><span id="liveText">Live from GitHub</span></p>
+        </div>
+      </div>
+    </div>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <div class="shead reveal-up">
+          <h2 id="about-h">About me</h2>
+        </div>
+        <div class="agrid">
+          <div class="acopy glass-card reveal-up">
+            <p>I'm <strong data-gh-name>MD Ibrahim Khalilullah</strong>, a web developer. My core stack is <strong>JavaScript, HTML and CSS</strong>, and I also build native Android apps in <strong>Kotlin</strong>.</p>
+            <p>Current work is <strong>LinkExtractor</strong> — a browser-side tool that scans, filters and downloads or copies files from any webpage. Alongside it I shipped <strong>Volume Toggle</strong>, an Android mute/unmute app with a home-screen widget, released as v1.0.0 with APKs built and signed by GitHub Actions. Every project here links to its source code.</p>
+            <div class="hact">
+              <a class="btn bg" href="https://github.com/Ibrahimdalxa?tab=repositories" target="_blank" rel="noopener" data-gh-browse-all>Browse all 11 repositories</a>
+            </div>
+          </div>
+          <dl class="panel facts glass-card reveal-up" data-tilt="5">
+            <div class="fact-row"><dt>Name</dt><dd data-gh-name>MD Ibrahim Khalilullah</dd></div>
+            <div class="fact-row"><dt>GitHub</dt><dd><a href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">@Ibrahimdalxa</a></dd></div>
+            <div class="fact-row"><dt>Role</dt><dd>Web developer</dd></div>
+            <div class="fact-row"><dt>Core stack</dt><dd>JavaScript · HTML · CSS</dd></div>
+            <div class="fact-row"><dt>Also builds with</dt><dd>Kotlin (Android)</dd></div>
+            <div class="fact-row"><dt>Current focus</dt><dd><a href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">LinkExtractor</a></dd></div>
+            <div class="fact-row"><dt>On GitHub since</dt><dd data-gh-joined>May 2025</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="band" aria-labelledby="skills-h">
+      <div class="wrap">
+        <div class="shead reveal-up">
+          <h2 id="skills-h">What I work with</h2>
+          <p>Each tool below is in active use in a public repository.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot dh"></span>HTML <span class="lvl">core</span></h3>
+            <p>Semantic, accessible markup — see <a href="https://github.com/Ibrahimdalxa/mysite" target="_blank" rel="noopener">mysite</a> and this portfolio.</p>
+          </div>
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot dc"></span>CSS <span class="lvl">core</span></h3>
+            <p>Responsive layouts with custom properties, grid and flexbox — see <a href="https://github.com/Ibrahimdalxa/Holidays" target="_blank" rel="noopener">Holidays</a>.</p>
+          </div>
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot dj"></span>JavaScript <span class="lvl">core</span></h3>
+            <p>Vanilla JS tools and interfaces — <a href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">LinkExtractor</a> and <a href="https://github.com/Ibrahimdalxa/MediaDownloadermv3" target="_blank" rel="noopener">MediaDownloadermv3</a>.</p>
+          </div>
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot dk"></span>Kotlin <span class="lvl">Android</span></h3>
+            <p>Native Android apps with Material 3 — <a href="https://github.com/Ibrahimdalxa/Volume-Toggle" target="_blank" rel="noopener">Volume Toggle</a> and <a href="https://github.com/Ibrahimdalxa/GalleryGlass" target="_blank" rel="noopener">GalleryGlass</a>.</p>
+          </div>
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot dg"></span>Git <span class="lvl">daily</span></h3>
+            <p>Version control for every project — branches, tags and releases across all public repositories.</p>
+          </div>
+          <div class="skill glass-card reveal-stagger" data-tilt="6">
+            <h3><span class="ldot da"></span>GitHub Actions <span class="lvl">CI / CD</span></h3>
+            <p>Automated builds and releases — Volume Toggle's APK is built, signed and published by CI on every tag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <div class="shead reveal-up">
+          <h2 id="projects-h">Featured projects</h2>
+          <p>Selected work from GitHub, filterable by type.</p>
+        </div>
+
+        <div class="filters reveal-up" role="group" aria-label="Filter projects by category">
+          <button type="button" class="fbtn ficon" data-filter="all" aria-pressed="true">
+            <img class="fic" src="assets/icons/all-projects.svg" alt="" width="22" height="22"><span>All projects</span>
+          </button>
+          <button type="button" class="fbtn ficon" data-filter="web-tools" aria-pressed="false">
+            <img class="fic" src="assets/icons/javascript.svg" alt="" width="22" height="22"><span>Web tools</span>
+          </button>
+          <button type="button" class="fbtn ficon" data-filter="android" aria-pressed="false">
+            <img class="fic" src="assets/icons/android.svg" alt="" width="22" height="22"><span>Android</span>
+          </button>
+          <button type="button" class="fbtn ficon" data-filter="websites" aria-pressed="false">
+            <img class="fic" src="assets/icons/html5.svg" alt="" width="22" height="22"><span>Websites</span>
+          </button>
+        </div>
+        <p class="fnote" id="filterNote" aria-live="polite">Showing 6 of 6 projects</p>
+
+        <div class="ledger">
+          <article class="proj glass-card reveal-stagger" data-category="web-tools" data-repo="LinkExtractor" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">LinkExtractor</a></h3>
+              <span class="tag tag-accent">current focus</span>
+            </div>
+            <p class="desc" data-gh-desc>Scan, filter, and instantly download or copy files directly from any webpage.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dj" data-gh-lang-dot></span>JavaScript</span>
+              <span data-gh-stars>★ 2</span>
+              <span data-gh-updated>Web tool</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="proj glass-card reveal-stagger" data-category="android" data-repo="Volume-Toggle" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/android.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/Volume-Toggle" target="_blank" rel="noopener">Volume Toggle</a></h3>
+              <span class="tag">v1.0.0 · Dec 2026</span>
+            </div>
+            <p class="desc" data-gh-desc>Android mute / unmute app with a home-screen widget and Do Not Disturb flow. Kotlin, Material 3 — release APK built and signed by GitHub Actions.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dk" data-gh-lang-dot></span>Kotlin</span>
+              <span data-gh-stars>★ 0</span>
+              <span data-gh-updated>Updated 17 Dec 2026</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn apk" href="https://github.com/Ibrahimdalxa/Volume-Toggle/releases/download/v1.0.0/Volume-Toggle.apk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download APK
+              </a>
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/Volume-Toggle" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="proj glass-card reveal-stagger" data-category="android" data-repo="GalleryGlass" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/android.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/GalleryGlass" target="_blank" rel="noopener">GalleryGlass</a></h3>
+            </div>
+            <p class="desc" data-gh-desc>GalleryGlass Android app, written in Kotlin. Source code and project history are available in the repository.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dk" data-gh-lang-dot></span>Kotlin</span>
+              <span data-gh-stars>★ 0</span>
+              <span data-gh-updated>Updated 16 Dec 2026</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/GalleryGlass" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="proj glass-card reveal-stagger" data-category="web-tools" data-repo="MediaDownloadermv3" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/MediaDownloadermv3" target="_blank" rel="noopener">MediaDownloadermv3</a></h3>
+            </div>
+            <p class="desc" data-gh-desc>JavaScript media downloader project (v3). Full details and source are in the GitHub repository.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dj" data-gh-lang-dot></span>JavaScript</span>
+              <span data-gh-stars>★ 0</span>
+              <span data-gh-updated>Updated 6 Nov 2026</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/MediaDownloadermv3" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="proj glass-card reveal-stagger" data-category="websites" data-repo="Shahid-Tazul-Chatrabash" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/html5.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/Shahid-Tazul-Chatrabash" target="_blank" rel="noopener">Shahid-Tazul-Chatrabash</a></h3>
+            </div>
+            <p class="desc" data-gh-desc>JavaScript web project — browse the repository for the full source, structure and history.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dj" data-gh-lang-dot></span>JavaScript</span>
+              <span data-gh-stars>★ 1</span>
+              <span data-gh-updated>Updated 25 Oct 2026</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/Shahid-Tazul-Chatrabash" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="proj glass-card reveal-stagger" data-category="websites" data-repo="Holidays" data-tilt="6">
+            <div class="proj-h">
+              <img class="proj-ic" src="assets/icons/html5.svg" alt="" width="20" height="20" loading="lazy">
+              <h3><a href="https://github.com/Ibrahimdalxa/Holidays" target="_blank" rel="noopener">Holidays</a></h3>
+            </div>
+            <p class="desc" data-gh-desc>CSS-focused web project — a styling and layout exercise published as open source on GitHub.</p>
+            <div class="pmeta">
+              <span class="lang" data-gh-lang><span class="ldot dc" data-gh-lang-dot></span>CSS</span>
+              <span data-gh-stars>★ 1</span>
+              <span data-gh-updated>Website</span>
+            </div>
+            <div class="pact">
+              <a class="lbtn" href="https://github.com/Ibrahimdalxa/Holidays" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="more reveal-up">
+          <h3>More on GitHub</h3>
+          <ul id="moreReposList">
+            <li><a data-gh-view-all href="https://github.com/Ibrahimdalxa?tab=repositories" target="_blank" rel="noopener">View all 11 repositories</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="band" aria-labelledby="services-h">
+      <div class="wrap">
+        <div class="shead reveal-up">
+          <h2 id="services-h">What I can build for you</h2>
+          <p>Each service below is something I have already built and published.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service glass-card reveal-stagger" data-tilt="5">
+            <span class="snum">01</span>
+            <h3>Web development</h3>
+            <p>Fast, responsive websites in semantic HTML, modern CSS and vanilla JavaScript — no heavy frameworks, easy to host anywhere, including GitHub Pages.</p>
+            <div class="stags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+          </article>
+          <article class="service glass-card reveal-stagger" data-tilt="5">
+            <span class="snum">02</span>
+            <h3>Web tools and utilities</h3>
+            <p>Single-purpose browser tools — link extractors, media downloaders and file utilities that run entirely in the browser, like LinkExtractor.</p>
+            <div class="stags"><span>JavaScript</span><span>Browser tools</span><span>LinkExtractor</span></div>
+          </article>
+          <article class="service glass-card reveal-stagger" data-tilt="5">
+            <span class="snum">03</span>
+            <h3>Android apps</h3>
+            <p>Native Kotlin apps with Material 3, home-screen widgets and clean system integration — Volume Toggle and GalleryGlass are the current examples.</p>
+            <div class="stags"><span>Kotlin</span><span>Material 3</span><span>Widgets</span></div>
+          </article>
+          <article class="service glass-card reveal-stagger" data-tilt="5">
+            <span class="snum">04</span>
+            <h3>GitHub automation</h3>
+            <p>GitHub Actions workflows that build, sign and publish releases automatically on a version tag — the pipeline that ships Volume Toggle v1.0.0 with no stored signing secrets.</p>
+            <div class="stags"><span>GitHub Actions</span><span>CI / CD</span><span>Releases</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="shead reveal-up">
+          <h2 id="contact-h">Get in touch</h2>
+          <p>GitHub is my public contact point. Follow, star a project, or open an issue on any repository to start a conversation.</p>
+        </div>
+        <div class="cgrid">
+          <div class="ccard glass-card ghcard reveal-stagger" data-tilt="4">
+            <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=160" alt="GitHub avatar of Ibrahimdalxa" width="64" height="64" loading="lazy">
+            <h3 data-gh-name>MD Ibrahim Khalilullah</h3>
+            <p class="handle">github.com/Ibrahimdalxa</p>
+            <p data-gh-contact-line>11 public repositories · Web developer · Working on LinkExtractor. The fastest way to reach me is through GitHub.</p>
+            <div class="gh-actions">
+              <a class="btn bp" href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">Open GitHub profile</a>
+              <a class="btn bg" href="https://github.com/Ibrahimdalxa/LinkExtractor/issues" target="_blank" rel="noopener">Open an issue on LinkExtractor</a>
+            </div>
+          </div>
+
+          <div class="ccard glass-card reveal-stagger">
+            <h3>Draft a message</h3>
+            <p>Write a message, copy it, then paste it into a GitHub issue or discussion.</p>
+            <form id="msgForm">
+              <div class="field">
+                <label for="fName">Your name</label>
+                <input id="fName" type="text" autocomplete="name" placeholder="Optional">
+              </div>
+              <div class="field">
+                <label for="fMsg">Message</label>
+                <textarea id="fMsg" placeholder="Hi Ibrahim, I saw your portfolio…" required></textarea>
+              </div>
+              <button type="submit" class="btn bp">Copy message</button>
+              <p class="cstatus" id="copyStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap finner">
+      <p>© <span id="year">2026</span> <span data-gh-name>MD Ibrahim Khalilullah</span> · <span class="mono">@Ibrahimdalxa</span></p>
+      <nav class="flinks" aria-label="Footer">
+        <a href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
