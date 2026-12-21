@@ -15,6 +15,10 @@
       !mobileMenu.classList.contains("closing");
     mobileMenu.classList.remove("closing");
     mobileMenu.classList.add("open");
+    /* Pill refraction map must exist before the first open frame:
+       menu is display:flex now, so a pill is measurable; buildGlass
+       is hoisted and size-cached, so repeat opens are free. */
+    buildGlass();
     menuBtn.classList.add("x");
     menuBtn.setAttribute("aria-expanded", "true");
     menuBtn.setAttribute("aria-label", "Close menu");
@@ -128,6 +132,14 @@
     applyGlass(navEl, "glassNavMap", "glassNavDisp", small ? 14 : 20, small ? 20 : 26);
     if (lens.style.width) {
       applyGlass(lens, "glassLensMap", "glassLensDisp", 13, 18);
+    }
+    /* All six mobile pills share one geometry (equal size), so one
+       displacement map serves every pill. Menu is display:none until
+       opened, so only measure while open; resize while closed is
+       picked up on next open via the size cache. */
+    if (mobileMenu.classList.contains("open")) {
+      var pill = mobileMenu.querySelector("a");
+      if (pill) applyGlass(pill, "glassPillMap", "glassPillDisp", 15, 24);
     }
   }
 
