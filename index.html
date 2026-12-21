@@ -22,6 +22,20 @@
   <a class="skip" href="#main">Skip to main content</a>
 
 
+  <!-- Liquid-glass refraction filters; maps generated in main.js.
+       Chromium: backdrop-filter:url(...). Others: frosted fallback. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glassNav" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="glassNavMap" x="0" y="0" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap id="glassNavDisp" in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="glassLens" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="glassLensMap" x="0" y="0" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap id="glassLensDisp" in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <header class="hwrap">
     <div class="nav">
       <a class="brand" href="#home">

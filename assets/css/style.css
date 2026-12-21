@@ -36,9 +36,29 @@ p{margin:0}
   padding:max(env(safe-area-inset-top,0px),12px) 14px 0}
 .nav{position:relative;display:flex;max-width:1080px;margin:0 auto;height:var(--hh);
   justify-content:space-between;align-items:center;gap:16px;padding:0 8px 0 16px;border-radius:999px}
-.nav,.mmenu{background:rgba(18,18,18,.42);border:1px solid rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.35);
-  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+/* True transparent liquid glass (macOS-style): near-clear fill, content
+   scrolling under stays visible and saturated; the rim carries the shape.
+   Chromium adds real refraction via the SVG displacement filters
+   (html.refract, set in main.js); Safari/Firefox keep this frosted layer. */
+.nav,.mmenu{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 42%,rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    inset 1px 0 0 rgba(255,120,150,.10),
+    inset -1px 0 0 rgba(90,200,255,.12),
+    inset 0 0 18px rgba(255,255,255,.05),
+    0 14px 36px rgba(0,0,0,.30);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);
+  backdrop-filter:blur(14px) saturate(1.7) brightness(1.08)}
+html.refract .nav{backdrop-filter:url(#glassNav) blur(2.5px) saturate(1.75) brightness(1.09) contrast(1.02)}
+/* Diagonal sheen + bottom inner glow, above the backdrop, below content */
+.nav::before,.nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.nav::before{background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.10))}
+.nav::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.16),transparent 60%)}
+.brand,.pnav,.mbtn{position:relative;z-index:1}
+.nav a,.brand b{text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .brand{display:flex;text-decoration:none;color:var(--tx);align-items:center;gap:10px;min-height:44px;min-width:0}
 .brand img{border:1px solid var(--bd2);border-radius:50%;width:32px;height:32px;flex:none}
 .brand>span{min-width:0;overflow:hidden}
@@ -48,22 +68,31 @@ p{margin:0}
 .pnav a{cursor:grab}
 .pnav.grabbing,.pnav.grabbing a{cursor:grabbing}
 .lens.drag,.bloom.drag{transition:none}
-.lens.drag{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.lens.drag{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.10) 45%,rgba(255,255,255,.18))}
 body.navdrag{user-select:none;-webkit-user-select:none}
 .nlinks{display:none;list-style:none;margin:0;padding:0}
-.nlinks a{display:flex;position:relative;z-index:1;color:var(--mut);text-decoration:none;border-radius:999px;
+.nlinks a{display:flex;position:relative;z-index:1;color:#b9c6d4;text-decoration:none;border-radius:999px;
   align-items:center;min-height:44px;padding:4px 13px;font-size:.9rem;font-weight:500;transition:color .2s}
 .nlinks a:hover,.nlinks a.on{color:var(--tx)}
 .nlinks a:active{transform:scale(.96)}
 .lens,.bloom{position:absolute;left:0;opacity:0;pointer-events:none}
-.lens{top:50%;height:42px;border-radius:999px;background:rgba(255,255,255,.11);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
-  -webkit-backdrop-filter:brightness(1.25);backdrop-filter:brightness(1.25);
+.lens{top:50%;height:42px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12));
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.70),
+    inset 0 -1px 0 rgba(255,255,255,.22),
+    inset 1px 0 0 rgba(255,120,150,.14),
+    inset -1px 0 0 rgba(90,200,255,.16),
+    inset 0 0 12px rgba(255,255,255,.08),
+    0 4px 14px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:brightness(1.22) saturate(1.5);backdrop-filter:brightness(1.22) saturate(1.5);
   transition:transform .42s var(--sp),width .42s var(--sp),opacity .25s}
+html.refract .lens{backdrop-filter:url(#glassLens) brightness(1.16) saturate(1.55)}
 .bloom{top:50%;height:62px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(88,166,255,.22),rgba(88,166,255,0) 70%);
+  background:radial-gradient(ellipse at center,rgba(88,166,255,.14),rgba(88,166,255,0) 70%);
   filter:blur(6px);transition:transform .42s var(--sp),width .42s var(--sp),opacity .3s}
-.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);
+.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);
   color:var(--tx);cursor:pointer;border-radius:50%;justify-content:center;align-items:center;
   width:44px;height:44px;flex:none}
 .mbtn svg{width:20px;height:20px}
@@ -71,7 +100,7 @@ body.navdrag{user-select:none;-webkit-user-select:none}
 .mmenu.open{display:block}
 .mmenu a{display:flex;color:var(--mut);text-decoration:none;border-radius:14px;align-items:center;
   min-height:48px;padding:8px 14px}
-.mmenu a.on{background:rgba(255,255,255,.10);color:var(--tx)}
+.mmenu a.on{background:rgba(255,255,255,.14);color:var(--tx)}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
 
 /* Buttons */
@@ -250,6 +279,13 @@ footer{border-top:1px solid var(--bd);background:var(--bg2);
 html.sd .nav,html.sd .mmenu,html.sd .lens{
   -webkit-backdrop-filter:none;backdrop-filter:none}
 html.sd .nav,html.sd .mmenu{background:rgba(18,18,18,.94)}
+html.sd .nav::before,html.sd .nav::after{display:none}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .nav,.mmenu{background:rgba(13,17,23,.86);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  html.refract .nav{backdrop-filter:blur(12px)}
+  .nav::before,.nav::after{display:none}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

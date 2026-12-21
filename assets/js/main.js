@@ -37,6 +37,83 @@
   var bloom = document.getElementById("navBloom");
   var navAnchors = Array.prototype.slice.call(navLinksEl.querySelectorAll("a"));
   var pnav = navLinksEl.closest("nav");
+  /* Liquid-glass refraction: a convex pill-lens displacement map
+     (strongest at rim, zero centre) generated on canvas, fed to an SVG
+     feDisplacementMap backdrop-filter so content bends at the nav edges
+     like macOS Liquid Glass. Chromium only; others keep frosted CSS.
+     Maps rebuild only on size change, never per frame. */
+  var refract = !isSaveData && window.CSS && CSS.supports &&
+    CSS.supports("backdrop-filter", "url(#glassNav)");
+  var navEl = document.querySelector(".nav");
+
+  function glassMap(w, h, depth, scale) {
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var ctx = c.getContext("2d");
+    var img = ctx.createImageData(w, h);
+    var d = img.data;
+    var r = h / 2;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        /* Closest point on the pill's centre spine, then signed distance
+           to the rim: 0 at the edge, negative inside. */
+        var sx = Math.max(r, Math.min(w - r, x));
+        var vx = x - sx, vy = y - r;
+        var dist = Math.sqrt(vx * vx + vy * vy) || 0.0001;
+        var inside = r - dist;
+        var t = Math.max(0, Math.min(1, inside / depth));
+        /* Smooth convex profile: full bend at rim, easing to none inside. */
+        var bend = (1 - t) * (1 - t) * (3 - 2 * (1 - t));
+        var mag = bend * scale * 0.42;
+        var dx = -(vx / dist) * mag;
+        var dy = -(vy / dist) * mag;
+        var i = (y * w + x) * 4;
+        d[i] = 128 + (dx / scale) * 255;
+        d[i + 1] = 128 + (dy / scale) * 255;
+        d[i + 2] = 128;
+        d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  }
+
+  function applyGlass(el, mapId, dispId, depth, scale) {
+    var w = Math.round(el.getBoundingClientRect().width);
+    var h = Math.round(el.getBoundingClientRect().height);
+    if (!w || !h) return;
+    var key = w + "x" + h;
+    if (applyGlass._k && applyGlass._k[mapId] === key) return;
+    (applyGlass._k = applyGlass._k || {})[mapId] = key;
+    var fe = document.getElementById(mapId);
+    var disp = document.getElementById(dispId);
+    if (!fe || !disp) return;
+    fe.setAttribute("width", w);
+    fe.setAttribute("height", h);
+    disp.setAttribute("scale", scale);
+    fe.setAttribute("href", glassMap(w, h, depth, scale));
+  }
+
+  function buildGlass() {
+    if (!refract) return;
+    var small = window.innerWidth < 640;
+    applyGlass(navEl, "glassNavMap", "glassNavDisp", small ? 14 : 20, small ? 20 : 26);
+    if (lens.style.width) {
+      applyGlass(lens, "glassLensMap", "glassLensDisp", 13, 18);
+    }
+  }
+
+  if (refract) {
+    document.documentElement.classList.add("refract");
+    buildGlass();
+    var glassT = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(glassT);
+      glassT = setTimeout(buildGlass, 160);
+    });
+  }
+
+
   var mobileAnchors = Array.prototype.slice.call(mobileMenu.querySelectorAll("a[href^='#']"));
   var curAnchor = null;
   var curX = 0;
@@ -69,6 +146,7 @@
       setTimeout(function () { lens.style.transform = "translate(" + x + "px,-50%)"; }, 70);
     }
     curX = x;
+    if (refract) buildGlass();
   }
 
   function setActive(a) {
