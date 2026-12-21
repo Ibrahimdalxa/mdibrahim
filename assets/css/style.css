@@ -137,7 +137,7 @@ html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) sa
 /* Mobile menu: fully transparent liquid glass (macOS Control Center
    style) — clearer fill than the nav, content visible through, thin
    soft rim; Chromium refracts via #glassMenu, others clear frosted. */
-.mmenu{display:none;position:relative;max-width:1080px;margin:8px auto 0;border-radius:20px;padding:8px;
+.mmenu{display:none;position:relative;width:fit-content;min-width:190px;max-width:min(78vw,300px);margin:8px 0 0 auto;border-radius:20px;padding:8px;
   background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 42%,rgba(255,255,255,.04));
   border:1px solid rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(11px) saturate(1.7) brightness(1.08);
@@ -149,7 +149,7 @@ html.refract .mmenu{backdrop-filter:url(#glassMenu) blur(2.5px) saturate(1.75) b
 .mmenu::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
 .mmenu.open{display:block}
 .mmenu a{display:flex;position:relative;z-index:1;color:#dbe6f2;text-decoration:none;border-radius:14px;align-items:center;
-  min-height:48px;padding:8px 14px;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
+  min-height:48px;padding:8px 16px;justify-content:flex-end;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .mmenu a.on{background:rgba(255,255,255,.14);color:var(--tx)}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
 
