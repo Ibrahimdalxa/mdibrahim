@@ -75,9 +75,14 @@ body.navdrag{user-select:none;-webkit-user-select:none}
   align-items:center;min-height:44px;padding:4px 13px;font-size:.9rem;font-weight:500;transition:color .2s}
 .nlinks a:hover,.nlinks a.on{color:var(--tx)}
 .nlinks a:active{transform:scale(.96)}
+/* Keyboard focus stays visible above the magnifying pill */
+.nlinks a:focus-visible{z-index:3}
 .lens,.bloom{position:absolute;left:0;opacity:0;pointer-events:none}
-.lens{top:50%;height:42px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12));
+/* Magnifying liquid lens: pill rides above the links, clipping a scaled
+   clone of the menu row (built in main.js) so the word inside looks
+   zoomed through liquid; sheen/glow pseudos paint above the clone. */
+.lens{top:50%;height:42px;border-radius:999px;z-index:2;overflow:hidden;--mag:1.24;--lx:0px;--lw:0px;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 45%,rgba(255,255,255,.17));
   border:1px solid rgba(255,255,255,.38);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.70),
@@ -89,6 +94,22 @@ body.navdrag{user-select:none;-webkit-user-select:none}
   -webkit-backdrop-filter:brightness(1.22) saturate(1.5);backdrop-filter:brightness(1.22) saturate(1.5);
   transition:transform .42s var(--sp),width .42s var(--sp),opacity .25s}
 html.refract .lens{backdrop-filter:url(#glassLens) brightness(1.16) saturate(1.55)}
+.lens::before,.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
+.lens::before{background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.10))}
+.lens::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.16),transparent 60%)}
+/* Clone row: identical metrics to .nlinks so text registers before zoom.
+   Transform maps nav point p to lw/2 + (p-(lx+lw/2))*mag (magnification
+   about the lens centre); --lx/--lw are set by syncZoom() in main.js in
+   the same tick as every lens move, transition matching the lens glide.
+   Kept in Save-Data / reduced-transparency: static and readable there. */
+.lzoom{position:absolute;left:0;top:0;height:100%;display:flex;gap:2px;align-items:center;
+  transform-origin:0 50%;pointer-events:none;
+  transform:translateX(calc(var(--lw)*.5 - var(--mag)*(var(--lx) + var(--lw)*.5))) scale(var(--mag));
+  transition:transform .42s var(--sp)}
+.lzoom span{display:flex;align-items:center;height:100%;padding:4px 13px;white-space:nowrap;
+  font-size:.9rem;font-weight:500;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45),0 0 3px rgba(0,0,0,.35)}
+.lens.drag .lzoom{transition:none}
+@media(max-width:859px){.lens,.bloom{display:none}}
 .bloom{top:50%;height:62px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(88,166,255,.14),rgba(88,166,255,0) 70%);
   filter:blur(6px);transition:transform .42s var(--sp),width .42s var(--sp),opacity .3s}

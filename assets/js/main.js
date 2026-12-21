@@ -114,6 +114,27 @@
   }
 
 
+  /* Magnifying lens clone: a scaled copy of the menu row inside the pill
+     (backdrop filters cannot zoom the link text above them). Built once
+     from the real links; aria-hidden spans, never focusable, clicks pass
+     through to the real links underneath. syncZoom() is called in the
+     same tick as every lens move so clone and pill cannot swim apart;
+     glide stretch / drag swell are inherited from the lens transform. */
+  var zoom = document.createElement("span");
+  zoom.className = "lzoom";
+  zoom.setAttribute("aria-hidden", "true");
+  navAnchors.forEach(function (a) {
+    var s = document.createElement("span");
+    s.textContent = a.textContent.trim();
+    zoom.appendChild(s);
+  });
+  lens.appendChild(zoom);
+
+  function syncZoom(x, wd) {
+    zoom.style.setProperty("--lx", x + "px");
+    zoom.style.setProperty("--lw", wd + "px");
+  }
+
   var mobileAnchors = Array.prototype.slice.call(mobileMenu.querySelectorAll("a[href^='#']"));
   var curAnchor = null;
   var curX = 0;
@@ -134,6 +155,7 @@
     lens.style.width = wd + "px";
     lens.style.transform = "translate(" + x + "px,-50%) scaleX(" + stretch + ")";
     lens.style.opacity = 1;
+    syncZoom(x, wd);
 
     bloom.style.width = wd + 56 + "px";
     bloom.style.transform = "translate(" + (x - 28) + "px,-50%)";
@@ -231,6 +253,7 @@
     lens.style.width = w + "px";
     lens.style.transform = "translate(" + clamped + "px,-50%)" + (RM ? "" : " scaleY(1.08)");
     lens.style.opacity = 1;
+    syncZoom(clamped, w);
     bloom.style.width = w + 56 + "px";
     bloom.style.transform = "translate(" + (clamped - 28) + "px,-50%)";
     bloom.style.opacity = 0.75;
