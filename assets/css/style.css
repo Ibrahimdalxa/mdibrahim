@@ -42,21 +42,21 @@ p{margin:0}
    (html.refract, set in main.js); Safari/Firefox keep this frosted layer. */
 .nav,.mmenu{
   background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 42%,rgba(255,255,255,.07));
-  border:1px solid rgba(255,255,255,.24);
+  border:1px solid rgba(255,255,255,.12);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.55),
-    inset 0 -1px 0 rgba(255,255,255,.16),
-    inset 1px 0 0 rgba(255,120,150,.10),
-    inset -1px 0 0 rgba(90,200,255,.12),
-    inset 0 0 18px rgba(255,255,255,.05),
-    0 14px 36px rgba(0,0,0,.30);
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    inset 1px 0 0 rgba(255,120,150,.05),
+    inset -1px 0 0 rgba(90,200,255,.06),
+    inset 0 0 18px rgba(255,255,255,.02),
+    0 10px 26px rgba(0,0,0,.18);
   -webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);
   backdrop-filter:blur(14px) saturate(1.7) brightness(1.08)}
 html.refract .nav{backdrop-filter:url(#glassNav) blur(2.5px) saturate(1.75) brightness(1.09) contrast(1.02)}
 /* Diagonal sheen + bottom inner glow, above the backdrop, below content */
 .nav::before,.nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.nav::before{background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.10))}
-.nav::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.16),transparent 60%)}
+.nav::before{background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
+.nav::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
 .brand,.pnav,.mbtn{position:relative;z-index:1}
 .nav a,.brand b{text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .brand{display:flex;text-decoration:none;color:var(--tx);align-items:center;gap:10px;min-height:44px;min-width:0}
@@ -89,22 +89,22 @@ body.navdrag{user-select:none;-webkit-user-select:none}
    zoomed through liquid; sheen/glow pseudos paint above the clone. */
 .lens{top:50%;height:42px;border-radius:999px;z-index:2;overflow:hidden;--mag:1.24;--lx:0px;--lw:0px;
   background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.16) 45%,rgba(255,255,255,.24));
-  border:1px solid rgba(255,255,255,.38);
+  border:1px solid rgba(255,255,255,.18);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.70),
-    inset 0 -1px 0 rgba(255,255,255,.22),
-    inset 1px 0 0 rgba(255,120,150,.14),
-    inset -1px 0 0 rgba(90,200,255,.16),
-    inset 0 0 12px rgba(255,255,255,.08),
-    0 4px 14px rgba(0,0,0,.22);
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(255,255,255,.11),
+    inset 1px 0 0 rgba(255,120,150,.07),
+    inset -1px 0 0 rgba(90,200,255,.08),
+    inset 0 0 12px rgba(255,255,255,.04),
+    0 3px 10px rgba(0,0,0,.14);
   /* Blur is ghost suppression: real link text behind the pill must read
      as soft depth under the sharp zoomed clone, never a second copy. */
   -webkit-backdrop-filter:blur(6px) brightness(1.22) saturate(1.5);backdrop-filter:blur(6px) brightness(1.22) saturate(1.5);
   transition:transform .42s var(--sp),width .42s var(--sp),opacity .25s}
 html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) saturate(1.55)}
 .lens::before,.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
-.lens::before{background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.10))}
-.lens::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.16),transparent 60%)}
+.lens::before{background:linear-gradient(115deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
+.lens::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.08),transparent 60%)}
 /* Clone row: identical metrics to .nlinks so text registers before zoom.
    Transform maps nav point p to lw/2 + (p-(lx+lw/2))*mag (magnification
    about the lens centre); --lx/--lw are set by syncZoom() in main.js in
@@ -121,9 +121,9 @@ html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) sa
 .lens.drag .lzoom{transition:none}
 @media(max-width:859px){.lens,.bloom{display:none}}
 .bloom{top:50%;height:62px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(88,166,255,.14),rgba(88,166,255,0) 70%);
+  background:radial-gradient(ellipse at center,rgba(88,166,255,.07),rgba(88,166,255,0) 70%);
   filter:blur(6px);transition:transform .42s var(--sp),width .42s var(--sp),opacity .3s}
-.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);
+.mbtn{display:inline-flex;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.10);
   color:var(--tx);cursor:pointer;border-radius:50%;justify-content:center;align-items:center;
   width:44px;height:44px;flex:none}
 .mbtn svg{width:20px;height:20px}
