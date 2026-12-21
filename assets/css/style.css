@@ -40,7 +40,7 @@ p{margin:0}
    scrolling under stays visible and saturated; the rim carries the shape.
    Chromium adds real refraction via the SVG displacement filters
    (html.refract, set in main.js); Safari/Firefox keep this frosted layer. */
-.nav,.mmenu{
+.nav{
   background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 42%,rgba(255,255,255,.07));
   border:1px solid rgba(255,255,255,.12);
   box-shadow:
@@ -139,20 +139,13 @@ html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) sa
 .mbtn.x .l1{transform:translateY(5px) rotate(45deg)}
 .mbtn.x .l2{transform:scaleX(0);opacity:0}
 .mbtn.x .l3{transform:translateY(-5px) rotate(-45deg)}
-/* Mobile menu: fully transparent liquid glass (macOS Control Center
-   style) — clearer fill than the nav, content visible through, thin
-   soft rim; Chromium refracts via #glassMenu, others clear frosted. */
-.mmenu{display:none;position:relative;width:fit-content;min-width:190px;max-width:min(78vw,300px);margin:8px 0 0 auto;border-radius:20px;padding:8px;
-  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 42%,rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(11px) saturate(1.7) brightness(1.08);
-  backdrop-filter:blur(11px) saturate(1.7) brightness(1.08)}
-html.refract .mmenu{backdrop-filter:url(#glassMenu) blur(2.5px) saturate(1.75) brightness(1.09) contrast(1.02)}
-/* Diagonal sheen + bottom inner glow, above backdrop, below links */
-.mmenu::before,.mmenu::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.mmenu::before{background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
-.mmenu::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
-.mmenu.open{display:block;transform-origin:calc(100% - 30px) -28px}
+/* Mobile menu: transparent container, each item its own liquid-glass
+   pill (macOS Control Center style), fit to its text, right edges
+   aligned under the hamburger. Pills are clear frosted glass; per-pill
+   refraction maps would be heavy, so the bend stays on nav/lens. */
+.mmenu{display:none;position:relative;width:fit-content;max-width:min(84vw,320px);margin:8px 0 0 auto}
+.mmenu.open{display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  transform-origin:calc(100% - 30px) -28px}
 /* macOS app-open feel: panel springs out of the hamburger corner with a
    slight overshoot settle; closing shrinks back into the button. */
 .mmenu.anim{animation:menuIn .42s cubic-bezier(.22,1.36,.36,1)}
@@ -164,18 +157,31 @@ html.refract .mmenu{backdrop-filter:url(#glassMenu) blur(2.5px) saturate(1.75) b
 @keyframes menuOut{
   from{opacity:1;transform:scale(1) translate(0,0)}
   to{opacity:0;transform:scale(.6) translate(8px,-12px)}}
-.mmenu.anim a{animation:menuItem .38s cubic-bezier(.22,1,.36,1) both}
+.mmenu.anim a{transform-origin:100% 50%;animation:menuItem .38s cubic-bezier(.22,1.36,.36,1) both}
 .mmenu.anim a:nth-child(2){animation-delay:.035s}
 .mmenu.anim a:nth-child(3){animation-delay:.07s}
 .mmenu.anim a:nth-child(4){animation-delay:.105s}
 .mmenu.anim a:nth-child(5){animation-delay:.14s}
 .mmenu.anim a:nth-child(6){animation-delay:.175s}
 @keyframes menuItem{
-  from{opacity:0;transform:translateY(7px)}
-  to{opacity:1;transform:translateY(0)}}
-.mmenu a{display:flex;position:relative;z-index:1;color:#dbe6f2;text-decoration:none;border-radius:14px;align-items:center;
-  min-height:48px;padding:8px 16px;justify-content:flex-end;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
-.mmenu a.on{background:rgba(255,255,255,.14);color:var(--tx)}
+  from{opacity:0;transform:translateY(7px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+.mmenu a{display:flex;position:relative;overflow:hidden;isolation:isolate;color:#dbe6f2;
+  text-decoration:none;border-radius:999px;align-items:center;justify-content:flex-end;text-align:right;
+  min-height:48px;padding:10px 20px;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40);
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 42%,rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.11),
+    inset 1px 0 0 rgba(255,120,150,.05),inset -1px 0 0 rgba(90,200,255,.06),
+    inset 0 0 12px rgba(255,255,255,.03),0 6px 18px rgba(0,0,0,.18);
+  -webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);
+  backdrop-filter:blur(9px) saturate(1.7) brightness(1.08)}
+/* Diagonal sheen inside the pill, below the text (negative z in the
+   pill's own stacking context), clipped by overflow + radius. */
+.mmenu a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.06))}
+.mmenu a.on{color:var(--tx);border-color:rgba(255,255,255,.28);
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.10) 42%,rgba(255,255,255,.16))}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
 
 /* Buttons */
@@ -349,22 +355,22 @@ footer{border-top:1px solid var(--bd);background:var(--bg2);
   .hact .btn,.gh-actions .btn{flex:1 1 100%}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .nav,.mmenu{background:rgba(18,18,18,.88)}
+  .nav,.mmenu a{background:rgba(18,18,18,.88)}
   .mbtn{background:rgba(255,255,255,.08)}
 }
-html.sd .nav,html.sd .mmenu,html.sd .lens,html.sd .mbtn{
+html.sd .nav,html.sd .mmenu a,html.sd .lens,html.sd .mbtn{
   -webkit-backdrop-filter:none;backdrop-filter:none}
-html.sd .nav,html.sd .mmenu{background:rgba(18,18,18,.94)}
+html.sd .nav,html.sd .mmenu a{background:rgba(18,18,18,.94)}
 html.sd .mbtn{background:rgba(255,255,255,.08)}
 html.sd .nav::before,html.sd .nav::after,
-html.sd .mmenu::before,html.sd .mmenu::after{display:none}
+html.sd .mmenu a::before{display:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  .nav,.mmenu{background:rgba(13,17,23,.86);
+  .nav,.mmenu a{background:rgba(13,17,23,.86);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  html.refract .nav,html.refract .mmenu{backdrop-filter:blur(12px)}
+  html.refract .nav{backdrop-filter:blur(12px)}
   .mbtn{background:rgba(255,255,255,.08);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  .nav::before,.nav::after,.mmenu::before,.mmenu::after{display:none}
+  .nav::before,.nav::after,.mmenu a::before{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
