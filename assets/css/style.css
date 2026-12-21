@@ -74,6 +74,12 @@ body.navdrag{user-select:none;-webkit-user-select:none}
 .nlinks a{display:flex;position:relative;z-index:1;color:#b9c6d4;text-decoration:none;border-radius:999px;
   align-items:center;min-height:44px;padding:4px 13px;font-size:.9rem;font-weight:500;transition:color .2s}
 .nlinks a:hover,.nlinks a.on{color:var(--tx)}
+/* Settled under the magnifying pill (class added by main.js after the
+   glide): real text hidden so only the zoomed clone reads — otherwise
+   the sharp original shows through the clear lens as a second, smaller
+   copy, worst on long words (edge offset grows with distance from the
+   lens centre). During glide/drag the backdrop blur softens it. */
+.nlinks a.lens-on{color:transparent;text-shadow:none}
 .nlinks a:active{transform:scale(.96)}
 /* Keyboard focus stays visible above the magnifying pill */
 .nlinks a:focus-visible{z-index:3}
@@ -82,7 +88,7 @@ body.navdrag{user-select:none;-webkit-user-select:none}
    clone of the menu row (built in main.js) so the word inside looks
    zoomed through liquid; sheen/glow pseudos paint above the clone. */
 .lens{top:50%;height:42px;border-radius:999px;z-index:2;overflow:hidden;--mag:1.24;--lx:0px;--lw:0px;
-  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 45%,rgba(255,255,255,.17));
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.16) 45%,rgba(255,255,255,.24));
   border:1px solid rgba(255,255,255,.38);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.70),
@@ -91,9 +97,11 @@ body.navdrag{user-select:none;-webkit-user-select:none}
     inset -1px 0 0 rgba(90,200,255,.16),
     inset 0 0 12px rgba(255,255,255,.08),
     0 4px 14px rgba(0,0,0,.22);
-  -webkit-backdrop-filter:brightness(1.22) saturate(1.5);backdrop-filter:brightness(1.22) saturate(1.5);
+  /* Blur is ghost suppression: real link text behind the pill must read
+     as soft depth under the sharp zoomed clone, never a second copy. */
+  -webkit-backdrop-filter:blur(6px) brightness(1.22) saturate(1.5);backdrop-filter:blur(6px) brightness(1.22) saturate(1.5);
   transition:transform .42s var(--sp),width .42s var(--sp),opacity .25s}
-html.refract .lens{backdrop-filter:url(#glassLens) brightness(1.16) saturate(1.55)}
+html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) saturate(1.55)}
 .lens::before,.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
 .lens::before{background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.10))}
 .lens::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.16),transparent 60%)}
@@ -102,7 +110,9 @@ html.refract .lens{backdrop-filter:url(#glassLens) brightness(1.16) saturate(1.5
    about the lens centre); --lx/--lw are set by syncZoom() in main.js in
    the same tick as every lens move, transition matching the lens glide.
    Kept in Save-Data / reduced-transparency: static and readable there. */
-.lzoom{position:absolute;left:0;top:0;height:100%;display:flex;gap:2px;align-items:center;
+/* left:-1px: clone origin must match the lens border-box origin that
+   --lx is measured from; left:0 would sit inside the 1px border. */
+.lzoom{position:absolute;left:-1px;top:0;height:100%;display:flex;gap:2px;align-items:center;
   transform-origin:0 50%;pointer-events:none;
   transform:translateX(calc(var(--lw)*.5 - var(--mag)*(var(--lx) + var(--lw)*.5))) scale(var(--mag));
   transition:transform .42s var(--sp)}

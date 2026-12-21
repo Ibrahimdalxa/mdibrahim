@@ -173,6 +173,16 @@
 
   function setActive(a) {
     curAnchor = a;
+    /* Real text under the settled pill is hidden (only the zoomed clone
+       reads); delayed past the glide so the target word does not vanish
+       before the pill arrives, and cancelled by any newer move/drag. */
+    navAnchors.forEach(function (link) { link.classList.remove("lens-on"); });
+    clearTimeout(setActive._t);
+    if (a) {
+      setActive._t = setTimeout(function () {
+        if (curAnchor === a && !dragging) a.classList.add("lens-on");
+      }, RM ? 0 : 460);
+    }
     var idx = navAnchors.indexOf(a);
     navAnchors.forEach(function (link, j) {
       var on = j === idx;
@@ -300,6 +310,8 @@
       if (Math.abs(e.clientX - dStartX) < 4) return;
       dragging = true;
       clearTimeout(placeLens._t);
+      clearTimeout(setActive._t);
+      navAnchors.forEach(function (link) { link.classList.remove("lens-on"); });
       var pr = pnav.getBoundingClientRect();
       dMin = navAnchors[0].getBoundingClientRect().left - pr.left;
       dMax = navAnchors[navAnchors.length - 1].getBoundingClientRect().right - pr.left;
