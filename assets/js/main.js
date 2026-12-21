@@ -8,19 +8,43 @@
   var menuBtn = document.getElementById("menuBtn");
   var mobileMenu = document.getElementById("mobileMenu");
 
+  var menuTimer = 0;
+  function openMenu() {
+    clearTimeout(menuTimer);
+    var wasOpen = mobileMenu.classList.contains("open") &&
+      !mobileMenu.classList.contains("closing");
+    mobileMenu.classList.remove("closing");
+    mobileMenu.classList.add("open");
+    menuBtn.classList.add("x");
+    menuBtn.setAttribute("aria-expanded", "true");
+    menuBtn.setAttribute("aria-label", "Close menu");
+    /* Menu is display:none until opened, so its refraction map can only
+       be sized now; buildGlass caches by size, later opens are free.
+       Measured by layout size, so the opening scale cannot skew it. */
+    buildGlass();
+    if (!wasOpen && !RM) { /* restart the spring from the button */
+      mobileMenu.classList.remove("anim");
+      void mobileMenu.offsetWidth;
+      mobileMenu.classList.add("anim");
+    }
+  }
   function closeMenu() {
-    mobileMenu.classList.remove("open");
+    if (!mobileMenu.classList.contains("open") ||
+        mobileMenu.classList.contains("closing")) return;
+    menuBtn.classList.remove("x");
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-label", "Open menu");
+    if (RM) { mobileMenu.classList.remove("open", "anim"); return; }
+    mobileMenu.classList.add("closing");
+    menuTimer = setTimeout(function () {
+      mobileMenu.classList.remove("open", "closing", "anim");
+    }, 230);
   }
 
   menuBtn.addEventListener("click", function () {
-    var open = mobileMenu.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    /* Menu is display:none until opened, so its refraction map can only
-       be sized now; buildGlass caches by size, later opens are free. */
-    if (open) buildGlass();
+    if (mobileMenu.classList.contains("open") &&
+        !mobileMenu.classList.contains("closing")) closeMenu();
+    else openMenu();
   });
 
   mobileMenu.addEventListener("click", function (e) {
@@ -86,8 +110,10 @@
   }
 
   function applyGlass(el, mapId, dispId, depth, scale, rad) {
-    var w = Math.round(el.getBoundingClientRect().width);
-    var h = Math.round(el.getBoundingClientRect().height);
+    /* Layout size, not getBoundingClientRect: transforms (menu opening
+       scale, lens stretch) must not skew the displacement map. */
+    var w = el.offsetWidth;
+    var h = el.offsetHeight;
     if (!w || !h) return;
     var key = w + "x" + h;
     if (applyGlass._k && applyGlass._k[mapId] === key) return;

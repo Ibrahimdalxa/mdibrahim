@@ -134,6 +134,11 @@ html.refract .lens{backdrop-filter:url(#glassLens) blur(6px) brightness(1.16) sa
   color:var(--tx);cursor:pointer;border-radius:50%;justify-content:center;align-items:center;
   width:44px;height:44px;flex:none}
 .mbtn svg{width:20px;height:20px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+.mbtn svg path{transform-box:fill-box;transform-origin:center;
+  transition:transform .32s cubic-bezier(.22,1.36,.36,1),opacity .18s}
+.mbtn.x .l1{transform:translateY(5px) rotate(45deg)}
+.mbtn.x .l2{transform:scaleX(0);opacity:0}
+.mbtn.x .l3{transform:translateY(-5px) rotate(-45deg)}
 /* Mobile menu: fully transparent liquid glass (macOS Control Center
    style) — clearer fill than the nav, content visible through, thin
    soft rim; Chromium refracts via #glassMenu, others clear frosted. */
@@ -147,7 +152,27 @@ html.refract .mmenu{backdrop-filter:url(#glassMenu) blur(2.5px) saturate(1.75) b
 .mmenu::before,.mmenu::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 .mmenu::before{background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
 .mmenu::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
-.mmenu.open{display:block}
+.mmenu.open{display:block;transform-origin:calc(100% - 30px) -28px}
+/* macOS app-open feel: panel springs out of the hamburger corner with a
+   slight overshoot settle; closing shrinks back into the button. */
+.mmenu.anim{animation:menuIn .42s cubic-bezier(.22,1.36,.36,1)}
+.mmenu.open.closing{animation:menuOut .22s ease-in forwards;pointer-events:none}
+@keyframes menuIn{
+  from{opacity:0;transform:scale(.55) translate(10px,-14px)}
+  55%{opacity:1}
+  to{opacity:1;transform:scale(1) translate(0,0)}}
+@keyframes menuOut{
+  from{opacity:1;transform:scale(1) translate(0,0)}
+  to{opacity:0;transform:scale(.6) translate(8px,-12px)}}
+.mmenu.anim a{animation:menuItem .38s cubic-bezier(.22,1,.36,1) both}
+.mmenu.anim a:nth-child(2){animation-delay:.035s}
+.mmenu.anim a:nth-child(3){animation-delay:.07s}
+.mmenu.anim a:nth-child(4){animation-delay:.105s}
+.mmenu.anim a:nth-child(5){animation-delay:.14s}
+.mmenu.anim a:nth-child(6){animation-delay:.175s}
+@keyframes menuItem{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}}
 .mmenu a{display:flex;position:relative;z-index:1;color:#dbe6f2;text-decoration:none;border-radius:14px;align-items:center;
   min-height:48px;padding:8px 16px;justify-content:flex-end;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .mmenu a.on{background:rgba(255,255,255,.14);color:var(--tx)}
