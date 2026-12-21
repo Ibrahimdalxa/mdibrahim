@@ -5,9 +5,6 @@
   var isSaveData = !!(navigator.connection && navigator.connection.saveData);
   if (isSaveData) document.documentElement.classList.add("sd");
 
-  /* =========================================================
-     Mobile Menu
-     ========================================================= */
   var menuBtn = document.getElementById("menuBtn");
   var mobileMenu = document.getElementById("mobileMenu");
 
@@ -35,9 +32,6 @@
     if (mobileMenu.classList.contains("open") && !e.target.closest("header")) closeMenu();
   });
 
-  /* =========================================================
-     Glass Pill Nav Lens, Scroll Spy & Drag
-     ========================================================= */
   var navLinksEl = document.getElementById("navLinks");
   var lens = document.getElementById("navLens");
   var bloom = document.getElementById("navBloom");
@@ -241,9 +235,6 @@
     }
   });
 
-  /* =========================================================
-     Project Filtering
-     ========================================================= */
   var filterBtns = document.querySelectorAll(".fbtn");
   var projectCards = Array.prototype.slice.call(document.querySelectorAll(".proj[data-category]"));
   var filterNote = document.getElementById("filterNote");
@@ -263,18 +254,9 @@
       filterNote.textContent = "Showing " + visible.length + " of " + projectCards.length + " projects" +
         (cat === "all" ? "" : " · " + btn.textContent.trim());
 
-      if (window.gsap && !RM && !isSaveData && visible.length) {
-        window.gsap.fromTo(visible,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.36, stagger: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
-        );
-      }
     });
   });
 
-  /* =========================================================
-     Contact Message Form & Year
-     ========================================================= */
   var msgForm = document.getElementById("msgForm");
   var copyStatus = document.getElementById("copyStatus");
 
@@ -311,125 +293,7 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* =========================================================
-     3D Pointer Tilt & Specular Highlight (Desktop Fine Pointer)
-     ========================================================= */
-  function initTilt() {
-    if (RM || isSaveData || !window.matchMedia("(pointer: fine)").matches) return;
-    var tiltEls = document.querySelectorAll("[data-tilt]");
 
-    tiltEls.forEach(function (el) {
-      var maxDeg = parseFloat(el.getAttribute("data-tilt")) || 6;
-      var raf = 0;
-      var lastE = null;
-
-      el.addEventListener("pointerenter", function () {
-        el.style.willChange = "transform";
-      });
-
-      el.addEventListener("pointermove", function (e) {
-        lastE = e;
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = 0;
-          if (!lastE) return;
-          var r = el.getBoundingClientRect();
-          var px = (lastE.clientX - r.left) / r.width;
-          var py = (lastE.clientY - r.top) / r.height;
-          var rx = (0.5 - py) * maxDeg;
-          var ry = (px - 0.5) * maxDeg;
-          el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-          el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-          el.style.transform = "perspective(950px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-3px)";
-        });
-      });
-
-      el.addEventListener("pointerleave", function () {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        lastE = null;
-        el.style.transform = "";
-        el.style.willChange = "auto";
-      });
-    });
-  }
-
-  /* =========================================================
-     GSAP + ScrollTrigger Spatial Entrances & Parallax
-     ========================================================= */
-  function initMotion() {
-    if (RM || isSaveData || !window.gsap || !window.ScrollTrigger) return;
-    var gsap = window.gsap;
-    var ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from(".hero-stagger", {
-      y: 26,
-      opacity: 0,
-      rotateX: 5,
-      duration: 0.72,
-      stagger: 0.08,
-      ease: "power3.out",
-      clearProps: "transform,opacity"
-    });
-
-    gsap.utils.toArray(".reveal-up").forEach(function (el) {
-      gsap.from(el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          once: true
-        }
-      });
-    });
-
-    [".sgrid", ".skills-grid", ".ledger", ".services-grid", ".cgrid"].forEach(function (containerSel) {
-      var container = document.querySelector(containerSel);
-      if (!container) return;
-      var items = container.querySelectorAll(".reveal-stagger");
-      if (!items.length) return;
-
-      gsap.from(items, {
-        y: 28,
-        opacity: 0,
-        rotateX: 4,
-        duration: 0.62,
-        stagger: 0.09,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: container,
-          start: "top 86%",
-          once: true
-        }
-      });
-    });
-
-    gsap.utils.toArray(".orb[data-parallax]").forEach(function (orb) {
-      var factor = parseFloat(orb.getAttribute("data-parallax")) || 0.12;
-      gsap.to(orb, {
-        y: function () { return window.innerHeight * factor * 0.8; },
-        ease: "none",
-        scrollTrigger: {
-          trigger: document.body,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1.2
-        }
-      });
-    });
-  }
-
-  initTilt();
-  initMotion();
-
-  /* =========================================================
-     Live GitHub API Hydration with 1h Session Cache
-     ========================================================= */
   var GH_USER = "Ibrahimdalxa";
   var CACHE_KEY = "gh-portfolio-cache-v1";
   var CACHE_TTL = 3600000;

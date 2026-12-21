@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Portfolio of MD Ibrahim Khalilullah (Ibrahimdalxa) — web developer. JavaScript, HTML, CSS, Kotlin. Creator of LinkExtractor and Volume Toggle.">
-  <meta name="theme-color" content="#06090f">
+  <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MD Ibrahim Khalilullah — Web Developer">
   <meta property="og:description" content="Web developer — JavaScript, HTML, CSS, Kotlin. LinkExtractor, Volume Toggle and more, open on GitHub.">
@@ -15,22 +15,12 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://avatars.githubusercontent.com">
   <link rel="preconnect" href="https://api.github.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Design: Antigravity Spatial UI + Unslop structure -->
+  <!-- Design follows Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: quiet graphite, one accent, hairline borders, system type. Glass nav kept at owner request. -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
 
-  <!-- Spatial ambient background layers -->
-  <div class="cosmos" aria-hidden="true">
-    <div class="grid-plane"></div>
-    <div class="orb orb-1" data-parallax="0.18"></div>
-    <div class="orb orb-2" data-parallax="-0.14"></div>
-    <div class="orb orb-3" data-parallax="0.1"></div>
-  </div>
 
   <header class="hwrap">
     <div class="nav">
@@ -70,33 +60,24 @@
     <div class="hero" id="home">
       <div class="wrap hgrid">
         <div class="hcopy">
-          <p class="status hero-stagger"><span class="dot"></span>Open source on GitHub</p>
+          <p class="status"><span class="dot"></span>Open source on GitHub</p>
           <h1 id="heroName" class="hero-stagger">MD Ibrahim Khalilullah</h1>
-          <p class="role hero-stagger">Web developer <span class="mono">— JavaScript · HTML · CSS · Kotlin</span></p>
-          <p class="lede hero-stagger">I build practical tools for the web and Android. Current focus is <strong>LinkExtractor</strong>, a tool that scans a webpage and lets you filter, download or copy its files. Everything I ship is open source on GitHub.</p>
-          <div class="hact hero-stagger">
+          <p class="role">Web developer <span class="mono">— JavaScript · HTML · CSS · Kotlin</span></p>
+          <p class="lede">I build practical tools for the web and Android. Current focus is <strong>LinkExtractor</strong>, a tool that scans a webpage and lets you filter, download or copy its files. Everything I ship is open source on GitHub.</p>
+          <div class="hact">
             <a class="btn bp" href="#projects">View projects</a>
             <a class="btn bg" href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">GitHub profile</a>
           </div>
-          <div class="hmeta hero-stagger">
+          <div class="hmeta">
             <span>On GitHub since <span data-gh-joined>May 2025</span></span>
             <span>·</span>
-            <span>100% Open Source</span>
+            <span>Open source</span>
           </div>
         </div>
 
-        <div class="hvis hero-stagger">
-          <div class="avatar-stage" data-tilt="10">
-            <div class="avatar-ring" aria-hidden="true"></div>
-            <div class="avatar-card glass-surface">
-              <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=400" alt="Portrait of MD Ibrahim Khalilullah" width="400" height="400" fetchpriority="high">
-              <div class="float-badge fb-top" aria-hidden="true">
-                <span class="ldot dj"></span> LinkExtractor
-              </div>
-              <div class="float-badge fb-bot" aria-hidden="true">
-                <span class="ldot dk"></span> Kotlin · v1.0.0
-              </div>
-            </div>
+        <div class="hvis">
+          <div class="avatar-card">
+            <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=400" alt="Portrait of MD Ibrahim Khalilullah" width="400" height="400" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -105,19 +86,19 @@
     <div class="stats" aria-label="GitHub statistics">
       <div class="wrap">
         <div class="sgrid">
-          <div class="stat glass-tile reveal-stagger">
+          <div class="stat">
             <b data-gh-repo-count>11</b>
             <span>Public repositories</span>
           </div>
-          <div class="stat glass-tile reveal-stagger">
+          <div class="stat">
             <b>4</b>
             <span>Languages — JS, Kotlin, HTML, CSS</span>
           </div>
-          <div class="stat glass-tile reveal-stagger">
+          <div class="stat">
             <b data-gh-joined-stat>May 2025</b>
             <span>Joined GitHub</span>
           </div>
-          <div class="stat glass-tile reveal-stagger">
+          <div class="stat">
             <b>v1.0.0</b>
             <span>Volume Toggle release, Dec 2026</span>
           </div>
@@ -130,18 +111,18 @@
 
     <section id="about" aria-labelledby="about-h">
       <div class="wrap">
-        <div class="shead reveal-up">
+        <div class="shead">
           <h2 id="about-h">About me</h2>
         </div>
         <div class="agrid">
-          <div class="acopy glass-card reveal-up">
+          <div class="acopy">
             <p>I'm <strong data-gh-name>MD Ibrahim Khalilullah</strong>, a web developer. My core stack is <strong>JavaScript, HTML and CSS</strong>, and I also build native Android apps in <strong>Kotlin</strong>.</p>
             <p>Current work is <strong>LinkExtractor</strong> — a browser-side tool that scans, filters and downloads or copies files from any webpage. Alongside it I shipped <strong>Volume Toggle</strong>, an Android mute/unmute app with a home-screen widget, released as v1.0.0 with APKs built and signed by GitHub Actions. Every project here links to its source code.</p>
             <div class="hact">
               <a class="btn bg" href="https://github.com/Ibrahimdalxa?tab=repositories" target="_blank" rel="noopener" data-gh-browse-all>Browse all 11 repositories</a>
             </div>
           </div>
-          <dl class="panel facts glass-card reveal-up" data-tilt="5">
+          <dl class="panel facts">
             <div class="fact-row"><dt>Name</dt><dd data-gh-name>MD Ibrahim Khalilullah</dd></div>
             <div class="fact-row"><dt>GitHub</dt><dd><a href="https://github.com/Ibrahimdalxa" target="_blank" rel="noopener">@Ibrahimdalxa</a></dd></div>
             <div class="fact-row"><dt>Role</dt><dd>Web developer</dd></div>
@@ -156,32 +137,32 @@
 
     <section id="skills" class="band" aria-labelledby="skills-h">
       <div class="wrap">
-        <div class="shead reveal-up">
+        <div class="shead">
           <h2 id="skills-h">What I work with</h2>
           <p>Each tool below is in active use in a public repository.</p>
         </div>
         <div class="skills-grid">
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot dh"></span>HTML <span class="lvl">core</span></h3>
             <p>Semantic, accessible markup — see <a href="https://github.com/Ibrahimdalxa/mysite" target="_blank" rel="noopener">mysite</a> and this portfolio.</p>
           </div>
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot dc"></span>CSS <span class="lvl">core</span></h3>
             <p>Responsive layouts with custom properties, grid and flexbox — see <a href="https://github.com/Ibrahimdalxa/Holidays" target="_blank" rel="noopener">Holidays</a>.</p>
           </div>
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot dj"></span>JavaScript <span class="lvl">core</span></h3>
             <p>Vanilla JS tools and interfaces — <a href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">LinkExtractor</a> and <a href="https://github.com/Ibrahimdalxa/MediaDownloadermv3" target="_blank" rel="noopener">MediaDownloadermv3</a>.</p>
           </div>
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot dk"></span>Kotlin <span class="lvl">Android</span></h3>
             <p>Native Android apps with Material 3 — <a href="https://github.com/Ibrahimdalxa/Volume-Toggle" target="_blank" rel="noopener">Volume Toggle</a> and <a href="https://github.com/Ibrahimdalxa/GalleryGlass" target="_blank" rel="noopener">GalleryGlass</a>.</p>
           </div>
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot dg"></span>Git <span class="lvl">daily</span></h3>
             <p>Version control for every project — branches, tags and releases across all public repositories.</p>
           </div>
-          <div class="skill glass-card reveal-stagger" data-tilt="6">
+          <div class="skill">
             <h3><span class="ldot da"></span>GitHub Actions <span class="lvl">CI / CD</span></h3>
             <p>Automated builds and releases — Volume Toggle's APK is built, signed and published by CI on every tag.</p>
           </div>
@@ -191,12 +172,12 @@
 
     <section id="projects" aria-labelledby="projects-h">
       <div class="wrap">
-        <div class="shead reveal-up">
+        <div class="shead">
           <h2 id="projects-h">Featured projects</h2>
           <p>Selected work from GitHub, filterable by type.</p>
         </div>
 
-        <div class="filters reveal-up" role="group" aria-label="Filter projects by category">
+        <div class="filters" role="group" aria-label="Filter projects by category">
           <button type="button" class="fbtn ficon" data-filter="all" aria-pressed="true">
             <img class="fic" src="assets/icons/all-projects.svg" alt="" width="22" height="22"><span>All projects</span>
           </button>
@@ -213,7 +194,7 @@
         <p class="fnote" id="filterNote" aria-live="polite">Showing 6 of 6 projects</p>
 
         <div class="ledger">
-          <article class="proj glass-card reveal-stagger" data-category="web-tools" data-repo="LinkExtractor" data-tilt="6">
+          <article class="proj" data-category="web-tools" data-repo="LinkExtractor">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/LinkExtractor" target="_blank" rel="noopener">LinkExtractor</a></h3>
@@ -230,7 +211,7 @@
             </div>
           </article>
 
-          <article class="proj glass-card reveal-stagger" data-category="android" data-repo="Volume-Toggle" data-tilt="6">
+          <article class="proj" data-category="android" data-repo="Volume-Toggle">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/android.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/Volume-Toggle" target="_blank" rel="noopener">Volume Toggle</a></h3>
@@ -250,7 +231,7 @@
             </div>
           </article>
 
-          <article class="proj glass-card reveal-stagger" data-category="android" data-repo="GalleryGlass" data-tilt="6">
+          <article class="proj" data-category="android" data-repo="GalleryGlass">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/android.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/GalleryGlass" target="_blank" rel="noopener">GalleryGlass</a></h3>
@@ -266,7 +247,7 @@
             </div>
           </article>
 
-          <article class="proj glass-card reveal-stagger" data-category="web-tools" data-repo="MediaDownloadermv3" data-tilt="6">
+          <article class="proj" data-category="web-tools" data-repo="MediaDownloadermv3">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/MediaDownloadermv3" target="_blank" rel="noopener">MediaDownloadermv3</a></h3>
@@ -282,7 +263,7 @@
             </div>
           </article>
 
-          <article class="proj glass-card reveal-stagger" data-category="websites" data-repo="Shahid-Tazul-Chatrabash" data-tilt="6">
+          <article class="proj" data-category="websites" data-repo="Shahid-Tazul-Chatrabash">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/html5.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/Shahid-Tazul-Chatrabash" target="_blank" rel="noopener">Shahid-Tazul-Chatrabash</a></h3>
@@ -298,7 +279,7 @@
             </div>
           </article>
 
-          <article class="proj glass-card reveal-stagger" data-category="websites" data-repo="Holidays" data-tilt="6">
+          <article class="proj" data-category="websites" data-repo="Holidays">
             <div class="proj-h">
               <img class="proj-ic" src="assets/icons/html5.svg" alt="" width="20" height="20" loading="lazy">
               <h3><a href="https://github.com/Ibrahimdalxa/Holidays" target="_blank" rel="noopener">Holidays</a></h3>
@@ -315,7 +296,7 @@
           </article>
         </div>
 
-        <div class="more reveal-up">
+        <div class="more">
           <h3>More on GitHub</h3>
           <ul id="moreReposList">
             <li><a data-gh-view-all href="https://github.com/Ibrahimdalxa?tab=repositories" target="_blank" rel="noopener">View all 11 repositories</a></li>
@@ -326,30 +307,30 @@
 
     <section id="services" class="band" aria-labelledby="services-h">
       <div class="wrap">
-        <div class="shead reveal-up">
+        <div class="shead">
           <h2 id="services-h">What I can build for you</h2>
           <p>Each service below is something I have already built and published.</p>
         </div>
         <div class="services-grid">
-          <article class="service glass-card reveal-stagger" data-tilt="5">
+          <article class="service">
             <span class="snum">01</span>
             <h3>Web development</h3>
             <p>Fast, responsive websites in semantic HTML, modern CSS and vanilla JavaScript — no heavy frameworks, easy to host anywhere, including GitHub Pages.</p>
             <div class="stags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
           </article>
-          <article class="service glass-card reveal-stagger" data-tilt="5">
+          <article class="service">
             <span class="snum">02</span>
             <h3>Web tools and utilities</h3>
             <p>Single-purpose browser tools — link extractors, media downloaders and file utilities that run entirely in the browser, like LinkExtractor.</p>
             <div class="stags"><span>JavaScript</span><span>Browser tools</span><span>LinkExtractor</span></div>
           </article>
-          <article class="service glass-card reveal-stagger" data-tilt="5">
+          <article class="service">
             <span class="snum">03</span>
             <h3>Android apps</h3>
             <p>Native Kotlin apps with Material 3, home-screen widgets and clean system integration — Volume Toggle and GalleryGlass are the current examples.</p>
             <div class="stags"><span>Kotlin</span><span>Material 3</span><span>Widgets</span></div>
           </article>
-          <article class="service glass-card reveal-stagger" data-tilt="5">
+          <article class="service">
             <span class="snum">04</span>
             <h3>GitHub automation</h3>
             <p>GitHub Actions workflows that build, sign and publish releases automatically on a version tag — the pipeline that ships Volume Toggle v1.0.0 with no stored signing secrets.</p>
@@ -361,12 +342,12 @@
 
     <section id="contact" aria-labelledby="contact-h">
       <div class="wrap">
-        <div class="shead reveal-up">
+        <div class="shead">
           <h2 id="contact-h">Get in touch</h2>
           <p>GitHub is my public contact point. Follow, star a project, or open an issue on any repository to start a conversation.</p>
         </div>
         <div class="cgrid">
-          <div class="ccard glass-card ghcard reveal-stagger" data-tilt="4">
+          <div class="ccard ghcard">
             <img data-gh-avatar src="https://avatars.githubusercontent.com/u/210072559?v=4&amp;s=160" alt="GitHub avatar of Ibrahimdalxa" width="64" height="64" loading="lazy">
             <h3 data-gh-name>MD Ibrahim Khalilullah</h3>
             <p class="handle">github.com/Ibrahimdalxa</p>
@@ -377,7 +358,7 @@
             </div>
           </div>
 
-          <div class="ccard glass-card reveal-stagger">
+          <div class="ccard">
             <h3>Draft a message</h3>
             <p>Write a message, copy it, then paste it into a GitHub issue or discussion.</p>
             <form id="msgForm">
@@ -406,9 +387,6 @@
       </nav>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
