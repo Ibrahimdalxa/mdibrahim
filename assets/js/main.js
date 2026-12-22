@@ -59,14 +59,13 @@
     if (mobileMenu.classList.contains("open") && !e.target.closest("header")) closeMenu();
   });
 
-  /* Chill Mode: colourful toggle -> music + golden ring.
-     Chrome desktop: Document Picture-in-Picture window holding the
-     ring. Mobile/Safari/Firefox (no Document PiP): floating ring
-     overlay bottom-right. Audio loads only on first turn-on. */
+  /* Chill Mode: colourful toggle -> music + backgroundless floating
+     golden ring bottom-right on every platform. Audio loads only
+     on first turn-on. */
   var chillBtn = document.getElementById("chillBtn");
-  var chillPip = document.getElementById("chillPip");
+  var chillRing = document.getElementById("chillRing");
   var chillAudio = document.getElementById("chillAudio");
-  var chillOn = false, chillWin = null, fadeTimer = 0;
+  var chillOn = false, fadeTimer = 0, ringTimer = 0;
 
   function fadeAudio(to, done) {
     clearInterval(fadeTimer);
@@ -79,41 +78,20 @@
   }
 
   function showRing() {
-    if ("documentPictureInPicture" in window) {
-      window.documentPictureInPicture.requestWindow({ width: 180, height: 180 })
-        .then(function (win) {
-          if (!chillOn) { win.close(); return; }
-          chillWin = win;
-          var d = win.document;
-          d.title = "Chill Mode";
-          /* PiP windows cannot be truly transparent; match site dark. */
-          d.body.style.cssText = "margin:0;height:100vh;display:grid;place-items:center;background:#0d1117;overflow:hidden";
-          var style = d.createElement("style");
-          style.textContent =
-            ".loader{position:relative;width:140px;height:140px;border:4px solid #282828;overflow:hidden;border-radius:50%;isolation:isolate;box-shadow:-5px -5px 5px rgba(255,255,255,.1),10px 10px 10px rgba(0,0,0,.4),inset -5px -5px 5px rgba(255,255,255,.2),inset 10px 10px 10px rgba(0,0,0,.4)}" +
-            ".loader:before{content:'';position:absolute;top:22px;left:22px;right:22px;bottom:22px;z-index:10;background:#212121;border-radius:50%;border:2px solid #292929;box-shadow:inset -2px -2px 5px rgba(255,255,255,.2),inset 3px 3px 5px rgba(0,0,0,.5)}" +
-            ".loader span{position:absolute;inset:0;border-radius:50%;background-image:linear-gradient(-225deg,#ff7402 0%,#ffe700 50%,#fff55e 100%);filter:blur(20px);animation:chillSpin 2.4s linear infinite}" +
-            "@keyframes chillSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" +
-            "@media(prefers-reduced-motion:reduce){.loader span{animation:none}}";
-          d.head.appendChild(style);
-          var ring = d.createElement("div");
-          ring.className = "loader";
-          ring.appendChild(d.createElement("span"));
-          d.body.appendChild(ring);
-          win.addEventListener("pagehide", function () {
-            chillWin = null;
-            if (chillOn) setChill(false);
-          });
-        })
-        .catch(function () { if (chillOn) chillPip.hidden = false; });
-    } else {
-      chillPip.hidden = false;
-    }
+    clearTimeout(ringTimer);
+    chillRing.classList.remove("out");
+    chillRing.hidden = false;
   }
 
   function hideRing() {
-    chillPip.hidden = true;
-    if (chillWin) { var w = chillWin; chillWin = null; w.close(); }
+    if (chillRing.hidden) return;
+    if (RM) { chillRing.hidden = true; return; }
+    chillRing.classList.add("out");
+    clearTimeout(ringTimer);
+    ringTimer = setTimeout(function () {
+      chillRing.hidden = true;
+      chillRing.classList.remove("out");
+    }, 330);
   }
 
   function setChill(on) {

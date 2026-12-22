@@ -187,7 +187,7 @@ html.refract .mmenu a{backdrop-filter:url(#glassPill) blur(1.5px) saturate(1.8) 
   background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 42%,rgba(255,255,255,.12))}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
 
-/* Chill Mode: colourful music toggle in the nav + golden ring PiP.
+/* Chill Mode: colourful music toggle in the nav + golden ring.
    Ring is the owner's loader, sized down; spin eased to 2.4s for
    chill music (supplied .5s was frantic) — tuning knob. */
 .chill{display:inline-flex;align-items:center;gap:7px;flex:none;cursor:pointer;
@@ -211,15 +211,18 @@ html.refract .mmenu a{backdrop-filter:url(#glassPill) blur(1.5px) saturate(1.8) 
   .brand span span{display:none}
   .nav{gap:10px}
 }
-/* Floating ring (mobile/Safari/Firefox route; Chrome desktop uses
-   Document PiP). Backgroundless: ring only, no panel. */
-.chill-pip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
+/* Backgroundless floating ring on every platform: ring only, no
+   panel/box, fixed bottom-right clear of the safe area. */
+.chill-ring{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
   bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:120;
   pointer-events:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
   animation:chillIn .5s cubic-bezier(.22,1.36,.36,1)}
-.chill-pip[hidden]{display:none}
+.chill-ring[hidden]{display:none}
+.chill-ring.out{animation:chillOut .32s ease-in forwards}
 @keyframes chillIn{from{opacity:0;transform:scale(.6) translateY(16px)}
   to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes chillOut{from{opacity:1;transform:scale(1) translateY(0)}
+  to{opacity:0;transform:scale(.6) translateY(16px)}}
 .loader{position:relative;width:132px;height:132px;border:4px solid #282828;
   overflow:hidden;border-radius:50%;isolation:isolate;
   box-shadow:-5px -5px 5px rgba(255,255,255,.1),10px 10px 10px rgba(0,0,0,.4),
