@@ -57,7 +57,7 @@ html.refract .nav{backdrop-filter:url(#glassNav) blur(2.5px) saturate(1.75) brig
 .nav::before,.nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 .nav::before{background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,transparent 48%,transparent 72%,rgba(255,255,255,.05))}
 .nav::after{background:radial-gradient(120% 90% at 50% 115%,rgba(255,255,255,.07),transparent 60%)}
-.brand,.pnav,.mbtn{position:relative;z-index:1}
+.brand,.pnav,.mbtn,.chill{position:relative;z-index:1}
 .nav a,.brand b{text-shadow:0 1px 10px rgba(0,0,0,.50),0 0 3px rgba(0,0,0,.40)}
 .brand{display:flex;text-decoration:none;color:var(--tx);align-items:center;gap:10px;min-height:44px;min-width:0}
 .brand img{border:1px solid var(--bd2);border-radius:50%;width:32px;height:32px;flex:none}
@@ -186,6 +186,51 @@ html.refract .mmenu a{backdrop-filter:url(#glassPill) blur(1.5px) saturate(1.8) 
 .mmenu a.on{color:#fff;border-color:rgba(255,255,255,.30);
   background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 42%,rgba(255,255,255,.12))}
 @media(min-width:860px){.nlinks{display:flex;gap:2px}.mbtn,.mmenu{display:none!important}}
+
+/* Chill Mode: colourful music toggle in the nav + golden ring PiP.
+   Ring is the owner's loader, sized down; spin eased to 2.4s for
+   chill music (supplied .5s was frantic) — tuning knob. */
+.chill{display:inline-flex;align-items:center;gap:7px;flex:none;cursor:pointer;
+  font-family:var(--sans);font-size:.85rem;font-weight:700;color:#241a00;
+  min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,231,0,.55);
+  background:linear-gradient(120deg,#ff7402,#ffe700 55%,#fff55e);
+  box-shadow:0 4px 18px rgba(255,180,0,.35),inset 0 1px 0 rgba(255,255,255,.65);
+  animation:chillPulse 2.6s ease-in-out infinite;transition:transform .18s,box-shadow .18s}
+.chill svg{width:16px;height:16px;flex:none}
+.chill:hover{transform:translateY(-1px)}
+.chill:active{transform:scale(.96)}
+.chill[aria-pressed="true"]{color:#fff;text-shadow:0 1px 6px rgba(120,60,0,.55);
+  background:linear-gradient(120deg,#ff5e02,#ffb300 50%,#ffe700);
+  box-shadow:0 6px 26px rgba(255,170,0,.60),inset 0 1px 0 rgba(255,255,255,.7);
+  animation-duration:1.4s}
+@keyframes chillPulse{
+  0%,100%{box-shadow:0 4px 14px rgba(255,180,0,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+  50%{box-shadow:0 4px 26px rgba(255,190,0,.55),inset 0 1px 0 rgba(255,255,255,.65)}}
+@media(max-width:480px){
+  .chill{padding:8px 12px;font-size:.8rem}
+  .brand span span{display:none}
+  .nav{gap:10px}
+}
+/* Floating ring (mobile/Safari/Firefox route; Chrome desktop uses
+   Document PiP). Backgroundless: ring only, no panel. */
+.chill-pip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
+  bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:120;
+  pointer-events:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
+  animation:chillIn .5s cubic-bezier(.22,1.36,.36,1)}
+.chill-pip[hidden]{display:none}
+@keyframes chillIn{from{opacity:0;transform:scale(.6) translateY(16px)}
+  to{opacity:1;transform:scale(1) translateY(0)}}
+.loader{position:relative;width:132px;height:132px;border:4px solid #282828;
+  overflow:hidden;border-radius:50%;isolation:isolate;
+  box-shadow:-5px -5px 5px rgba(255,255,255,.1),10px 10px 10px rgba(0,0,0,.4),
+    inset -5px -5px 5px rgba(255,255,255,.2),inset 10px 10px 10px rgba(0,0,0,.4)}
+.loader:before{content:"";position:absolute;top:21px;left:21px;right:21px;bottom:21px;
+  z-index:10;background:#212121;border-radius:50%;border:2px solid #292929;
+  box-shadow:inset -2px -2px 5px rgba(255,255,255,.2),inset 3px 3px 5px rgba(0,0,0,.5)}
+.loader span{position:absolute;inset:0;border-radius:50%;z-index:0;
+  background-image:linear-gradient(-225deg,#ff7402 0%,#ffe700 50%,#fff55e 100%);
+  filter:blur(20px);animation:chillSpin 2.4s linear infinite}
+@keyframes chillSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 /* Buttons */
 .btn,.lbtn,.fbtn{display:inline-flex;text-decoration:none;cursor:pointer;font-family:var(--sans);

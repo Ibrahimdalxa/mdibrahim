@@ -60,6 +60,10 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="chill" id="chillBtn" type="button" aria-pressed="false" aria-label="Turn on Chill Mode music">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.46V5l11-2v12.5a2.5 2.5 0 1 1-1.5-2.3V6.4L10 8v10.5z"/></svg>
+        <span>Chill Mode</span>
+      </button>
       <button class="mbtn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
       </button>
@@ -405,6 +409,14 @@
       </nav>
     </div>
   </footer>
+  <!-- Chill Mode: golden ring PiP/overlay + music (loaded on first tap) -->
+  <div class="chill-pip" id="chillPip" aria-hidden="true" hidden>
+    <div class="loader"><span></span></div>
+  </div>
+  <audio id="chillAudio" loop preload="none">
+    <source src="assets/audio/theme.opus" type="audio/ogg; codecs=opus">
+    <source src="assets/audio/theme.mp3" type="audio/mpeg">
+  </audio>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
