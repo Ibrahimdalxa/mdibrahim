@@ -689,3 +689,92 @@
     hydrate({ user: user, repos: repos }, Date.now());
   }).catch(function () {});
 })();
+
+/* Hanging ID card: drag = pendulum with momentum, click/Enter = flip.
+   Idle sway is a CSS animation; JS physics only runs while swinging. */
+(function () {
+  "use strict";
+  var hang = document.getElementById("idHang");
+  var swing = document.getElementById("idSwing");
+  var tilt = document.getElementById("idTilt");
+  var card = document.getElementById("idCard");
+  if (!hang || !swing || !card) return;
+  if (!window.matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)").matches) return;
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var angle = 0, vel = 0, raf = 0, last = 0, dragging = false;
+
+  function render() {
+    swing.style.transform = "rotate(" + angle.toFixed(3) + "deg)";
+    var ry = Math.max(-16, Math.min(16, vel * -0.22));
+    tilt.style.transform = "rotateY(" + ry.toFixed(2) + "deg)";
+  }
+  function currentAngle() {
+    var m = getComputedStyle(swing).transform;
+    if (!m || m === "none") return 0;
+    var p = m.match(/matrix\(([^)]+)\)/);
+    if (!p) return 0;
+    var v = p[1].split(",").map(Number);
+    return Math.atan2(v[1], v[0]) * 180 / Math.PI;
+  }
+  function settle() {
+    cancelAnimationFrame(raf); raf = 0; vel = 0;
+    swing.classList.remove("idlive");
+    swing.style.transform = ""; tilt.style.transform = "";
+  }
+  function step(t) {
+    var dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    var acc = -17.6 * Math.sin(angle * Math.PI / 180) * 57.3 - 1.0 * vel;
+    vel += acc * dt; angle += vel * dt;
+    render();
+    if (Math.abs(angle) < 2.5 && Math.abs(vel) < 12) { settle(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function flip() {
+    var on = card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  card.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+  });
+  card.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    cancelAnimationFrame(raf); raf = 0;
+    angle = currentAngle(); vel = 0; dragging = true;
+    swing.classList.add("idlive"); render();
+    var r = hang.getBoundingClientRect();
+    var ax = r.left + r.width / 2, ay = r.top;
+    var grab = -Math.atan2(e.clientX - ax, e.clientY - ay) * 180 / Math.PI - angle;
+    var sx = e.clientX, sy = e.clientY, t0 = performance.now(), moved = 0;
+    var samples = [[t0, angle]];
+    card.setPointerCapture(e.pointerId);
+    function move(ev) {
+      moved = Math.max(moved, Math.hypot(ev.clientX - sx, ev.clientY - sy));
+      var a = -Math.atan2(ev.clientX - ax, ev.clientY - ay) * 180 / Math.PI - grab;
+      angle = Math.max(-55, Math.min(55, a));
+      var now = performance.now();
+      samples.push([now, angle]);
+      while (samples.length > 2 && now - samples[0][0] > 120) samples.shift();
+      var s0 = samples[0];
+      vel = now > s0[0] ? (angle - s0[1]) / ((now - s0[0]) / 1000) : 0;
+      render();
+    }
+    function up(ev) {
+      card.removeEventListener("pointermove", move);
+      card.removeEventListener("pointerup", up);
+      card.removeEventListener("pointercancel", up);
+      dragging = false;
+      if (moved < 6 && performance.now() - t0 < 450) { settle(); flip(); return; }
+      if (RM) { settle(); return; }
+      vel = Math.max(-260, Math.min(260, vel));
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+    card.addEventListener("pointermove", move);
+    card.addEventListener("pointerup", up);
+    card.addEventListener("pointercancel", up);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && raf && !dragging) settle();
+  });
+})();
