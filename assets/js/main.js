@@ -690,91 +690,210 @@
   }).catch(function () {});
 })();
 
-/* Hanging ID card: drag = pendulum with momentum, click/Enter = flip.
-   Idle sway is a CSS animation; JS physics only runs while swinging. */
+/* Hanging ID card: rubber-band lanyard, immersive edition.
+   2D spring physics (elastic pull, overshoot, rotational inertia lag, air
+   damping), SVG strap ribbons that stretch/thin/sag with woven texture,
+   3D tilt + tracking specular/hologram/shadow, cursor-proximity lean,
+   entrance drop, release sparkles. Click/Enter = flip. PC only;
+   rAF pauses offscreen/hidden; reduced-motion = static + snap back. */
 (function () {
   "use strict";
   var hang = document.getElementById("idHang");
-  var swing = document.getElementById("idSwing");
+  var move = document.getElementById("idMove");
   var tilt = document.getElementById("idTilt");
   var card = document.getElementById("idCard");
-  if (!hang || !swing || !card) return;
+  var straps = document.getElementById("idStraps");
+  var sparks = document.getElementById("idSparks");
+  if (!hang || !move || !card) return;
   if (!window.matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)").matches) return;
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var angle = 0, vel = 0, raf = 0, last = 0, dragging = false;
+  var rib = [document.getElementById("idRibL"), document.getElementById("idRibR")];
+  var wea = [document.getElementById("idWeaL"), document.getElementById("idWeaR")];
+  var sti = [document.getElementById("idStiL"), document.getElementById("idStiR")];
+  var gol = [document.getElementById("idGolL"), document.getElementById("idGolR")];
+  var weave = document.getElementById("idweave");
+  /* anchors in strap-SVG coords (0 = card centre column); clip rest 106px down */
+  var AX = [-30, 30], CLIP_Y = 106, NAT = 112;
+  var x = 0, y = RM ? 0 : -168, vx = 0, vy = 0;      /* entrance: start tucked at nav */
+  var rot = 0, rotV = 0, rx = 0, ry = 0;             /* rotation + inertia, 3D tilt */
+  var tx = 0, ty = 0, dragging = false, raf = 0, last = 0, t0 = performance.now();
+  var entered = RM, enterAt = t0 + 420;               /* drop after a beat */
+  var proxX = 0, proxY = 0, proxTX = 0, proxTY = 0;  /* magnetic cursor lean */
+  var hover = 0, hoverT = 0;                          /* hover lift 0..1 */
 
-  function render() {
-    swing.style.transform = "rotate(" + angle.toFixed(3) + "deg)";
-    var ry = Math.max(-16, Math.min(16, vel * -0.22));
-    tilt.style.transform = "rotateY(" + ry.toFixed(2) + "deg)";
+  function strap(i, cx, cy, tension) {
+    var ax = AX[i], ay = 2;
+    var dx = cx - ax, dy = cy - ay;
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len, px = -uy, py = ux;
+    var w = 17 - 5 * tension;                          /* thins under tension */
+    var slack = Math.max(0, NAT - len);
+    var sag = Math.min(30, slack * 0.45) * (1 - tension);
+    var bow = (i === 0 ? -1 : 1) * Math.min(13, slack * 0.2);
+    var mx = (ax + cx) / 2 + px * bow, my = (ay + cy) / 2 + sag;
+    var hw = w / 2;
+    function pt(bx, by, s) { return (bx + px * hw * s).toFixed(1) + " " + (by + py * hw * s).toFixed(1); }
+    var d = "M" + pt(ax, ay, 1) + " Q" + (mx + px * hw).toFixed(1) + " " + (my + py * hw).toFixed(1) +
+      " " + pt(cx, cy, 1) + " L" + pt(cx, cy, -1) +
+      " Q" + (mx - px * hw).toFixed(1) + " " + (my - py * hw).toFixed(1) +
+      " " + pt(ax, ay, -1) + " Z";
+    rib[i].setAttribute("d", d); wea[i].setAttribute("d", d);
+    var c = "M" + ax + " " + ay + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + cx.toFixed(1) + " " + cy.toFixed(1);
+    sti[i].setAttribute("d", c); gol[i].setAttribute("d", c);
+    sti[i].style.strokeDasharray = (5 + tension * 4) + " " + (5 + tension * 3); /* stitching stretches */
   }
-  function currentAngle() {
-    var m = getComputedStyle(swing).transform;
-    if (!m || m === "none") return 0;
-    var p = m.match(/matrix\(([^)]+)\)/);
-    if (!p) return 0;
-    var v = p[1].split(",").map(Number);
-    return Math.atan2(v[1], v[0]) * 180 / Math.PI;
-  }
-  function settle() {
-    cancelAnimationFrame(raf); raf = 0; vel = 0;
-    swing.classList.remove("idlive");
-    swing.style.transform = ""; tilt.style.transform = "";
+  function render(now) {
+    var dist = Math.hypot(x, y);
+    var strapLen = Math.hypot(x, CLIP_Y + y - 2);
+    var tension = Math.max(0, Math.min(1, (strapLen - NAT) / 190)); /* true stretch */
+    if (dragging) tension = Math.max(tension, Math.min(1, dist / 300));
+    var speed = Math.hypot(vx, vy);
+    /* tremble at near-max tension while held */
+    var jx = 0, jy = 0;
+    if (dragging && tension > 0.72) {
+      var amp = (tension - 0.72) * 5;
+      jx = Math.sin(now * 0.09) * amp; jy = Math.cos(now * 0.11) * amp * 0.7;
+    }
+    var sq = 1 + 0.028 * tension + Math.min(0.02, speed / 45000); /* stretch squash */
+    var lift = 1 + hover * 0.018;
+    move.style.transform = "translate(" + (x + jx).toFixed(1) + "px," + (y + jy - hover * 3).toFixed(1) +
+      "px) rotate(" + rot.toFixed(2) + "deg) scale(" + ((2 - sq) * lift).toFixed(3) + "," + (sq * lift).toFixed(3) + ")";
+    tilt.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    if (straps) straps.style.transform = "translate(" + (-x * 0.045).toFixed(1) + "px," + (-y * 0.03).toFixed(1) + "px)"; /* parallax */
+    strap(0, x + jx - 4, CLIP_Y + y + jy, tension);
+    strap(1, x + jx + 4, CLIP_Y + y + jy, tension);
+    if (weave) weave.setAttribute("patternTransform",
+      "rotate(35) scale(1 " + (1 + tension * 1.1).toFixed(2) + ")"); /* fabric weave stretches */
+    var st = hang.style;
+    st.setProperty("--shine", (18 + rot * 1.7 + ry * 1.2).toFixed(1) + "%");
+    st.setProperty("--shinex", (32 + ry * 2.4 + proxX * 1.2).toFixed(1) + "%");
+    st.setProperty("--shiney", (16 - rx * 2.2 + proxY * 1.4).toFixed(1) + "%");
+    st.setProperty("--holo", (20 + rot * 10 + ry * 7).toFixed(0) + "deg");
+    st.setProperty("--holob", (1 + Math.min(0.35, Math.abs(ry) / 45)).toFixed(2));
+    st.setProperty("--ring", (rot * 1.5 + vx * 0.05).toFixed(1) + "deg");
+    st.setProperty("--glow", (tension > 0.55 ? Math.pow(tension - 0.55, 2) * 42 : 0).toFixed(1) + "px");
+    st.setProperty("--shx", (-x * 0.13 - rot * 1.2).toFixed(1) + "px");
+    st.setProperty("--shy", (26 + Math.max(0, y) * 0.11 + dist * 0.05 - hover * 5).toFixed(1) + "px");
+    st.setProperty("--shb", (38 + dist * 0.1 + hover * 8).toFixed(1) + "px");
+    st.setProperty("--sha", (0.55 - Math.min(0.16, dist / 1600) - hover * 0.07).toFixed(2));
   }
   function step(t) {
-    var dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
-    var acc = -17.6 * Math.sin(angle * Math.PI / 180) * 57.3 - 1.0 * vel;
-    vel += acc * dt; angle += vel * dt;
-    render();
-    if (Math.abs(angle) < 2.5 && Math.abs(vel) < 12) { settle(); return; }
     raf = requestAnimationFrame(step);
+    var dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+    var gx = 0, gy = 0, k, c;
+    if (!entered && t < enterAt && !dragging) { render(t); return; } /* held at nav */
+    if (dragging) { gx = tx; gy = ty; k = 110; c = 15; }
+    else if (RM) { k = 220; c = 30; }
+    else if (!entered) { k = 40; c = 3.4; }                          /* entrance bounce */
+    else {
+      var s = (t - t0) / 1000;
+      gx = Math.sin(s * 0.9) * 4.5 + proxX;
+      gy = Math.cos(s * 0.9) * 1.6 + proxY;
+      k = 52; c = 4.6;                                               /* rubber-band overshoot */
+    }
+    var sp = Math.hypot(vx, vy), drag = 0.0016 * sp;                 /* air damping */
+    vx += (k * (gx - x) - c * vx - drag * vx) * dt;
+    vy += (k * (gy - y) - c * vy - drag * vy) * dt;
+    x += vx * dt; y += vy * dt;
+    if (!entered && Math.abs(y) < 3 && Math.abs(vy) < 26) entered = true;
+    /* rotational inertia: angle springs after strap direction, slight overshoot */
+    var rTarget = Math.max(-19, Math.min(19, vx * 0.022 + x * 0.035));
+    rotV += (62 * (rTarget - rot) - 9.5 * rotV) * dt;
+    rot += rotV * dt;
+    /* 3D tilt from velocity + proximity */
+    var ryT = Math.max(-18, Math.min(18, vx * -0.03 - x * 0.02 + proxX * 0.55));
+    var rxT = Math.max(-13, Math.min(13, vy * 0.016 - proxY * 0.5));
+    ry += (ryT - ry) * Math.min(1, dt * 7);
+    rx += (rxT - rx) * Math.min(1, dt * 7);
+    proxX += (proxTX - proxX) * Math.min(1, dt * 4);
+    proxY += (proxTY - proxY) * Math.min(1, dt * 4);
+    hover += (hoverT - hover) * Math.min(1, dt * 8);
+    render(t);
   }
+  function start() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
   function flip() {
     var on = card.classList.toggle("flipped");
     card.setAttribute("aria-pressed", on ? "true" : "false");
   }
+  function burst() {
+    if (RM || !sparks || !sparks.animate) return;
+    var cx = 85 + x, cy = 104 + 150 + y;
+    for (var i = 0; i < 11; i++) {
+      var p = document.createElement("i"), sz = 3 + Math.random() * 3.5;
+      p.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:" + sz + "px;height:" + sz + "px";
+      sparks.appendChild(p);
+      var a = Math.random() * Math.PI * 2, d = 42 + Math.random() * 78;
+      var dx = Math.cos(a) * d, dy = Math.sin(a) * d - 26;
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 0.95 },
+        { transform: "translate(calc(-50% + " + dx.toFixed(0) + "px),calc(-50% + " + (dy + 46).toFixed(0) + "px)) scale(.15)", opacity: 0 }
+      ], { duration: 620 + Math.random() * 320, easing: "cubic-bezier(.17,.67,.35,1)" })
+        .onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
   card.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
   });
+  card.addEventListener("pointerenter", function () { hoverT = 1; });
+  card.addEventListener("pointerleave", function () { hoverT = 0; });
+  /* magnetic awareness: lean gently toward a nearby cursor */
+  var proxQueued = false;
+  addEventListener("pointermove", function (e) {
+    if (dragging || RM || proxQueued) return;
+    proxQueued = true;
+    requestAnimationFrame(function () {
+      proxQueued = false;
+      var r = card.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy);
+      if (d < 280 && d > 1) {
+        var f = (1 - d / 280) * 11;
+        proxTX = dx / d * f; proxTY = dy / d * f * 0.7;
+      } else { proxTX = 0; proxTY = 0; }
+    });
+  }, { passive: true });
+  setTimeout(function () { hang.classList.add("idtouched"); }, 10000); /* hint auto-fade */
   card.addEventListener("pointerdown", function (e) {
     if (e.button !== 0) return;
-    e.preventDefault();
-    cancelAnimationFrame(raf); raf = 0;
-    angle = currentAngle(); vel = 0; dragging = true;
-    swing.classList.add("idlive"); render();
-    var r = hang.getBoundingClientRect();
-    var ax = r.left + r.width / 2, ay = r.top;
-    var grab = -Math.atan2(e.clientX - ax, e.clientY - ay) * 180 / Math.PI - angle;
-    var sx = e.clientX, sy = e.clientY, t0 = performance.now(), moved = 0;
-    var samples = [[t0, angle]];
+    e.preventDefault(); dragging = true; entered = true; start();
+    hang.classList.add("idtouched");
+    var sx = e.clientX, sy = e.clientY, ox = x, oy = y, moved = 0, down = performance.now();
+    tx = x; ty = y;
     card.setPointerCapture(e.pointerId);
-    function move(ev) {
+    function moveFn(ev) {
+      var ddx = ox + (ev.clientX - sx), ddy = oy + (ev.clientY - sy);
       moved = Math.max(moved, Math.hypot(ev.clientX - sx, ev.clientY - sy));
-      var a = -Math.atan2(ev.clientX - ax, ev.clientY - ay) * 180 / Math.PI - grab;
-      angle = Math.max(-55, Math.min(55, a));
-      var now = performance.now();
-      samples.push([now, angle]);
-      while (samples.length > 2 && now - samples[0][0] > 120) samples.shift();
-      var s0 = samples[0];
-      vel = now > s0[0] ? (angle - s0[1]) / ((now - s0[0]) / 1000) : 0;
-      render();
+      var d = Math.hypot(ddx, ddy); /* nonlinear resistance, soft cap ~300px */
+      if (d > 170) {
+        var eff = 170 + 130 * (1 - Math.exp(-(d - 170) / 130));
+        ddx *= eff / d; ddy *= eff / d;
+      }
+      var r = hang.getBoundingClientRect(); /* soft viewport bounds */
+      ddx = Math.max(-r.left + 30, Math.min(innerWidth - r.right - 30, ddx));
+      ddy = Math.max(-150, Math.min(innerHeight - r.top - 480, ddy));
+      tx = ddx; ty = ddy;
     }
-    function up(ev) {
-      card.removeEventListener("pointermove", move);
+    function up() {
+      card.removeEventListener("pointermove", moveFn);
       card.removeEventListener("pointerup", up);
       card.removeEventListener("pointercancel", up);
-      dragging = false;
-      if (moved < 6 && performance.now() - t0 < 450) { settle(); flip(); return; }
-      if (RM) { settle(); return; }
-      vel = Math.max(-260, Math.min(260, vel));
-      last = performance.now();
-      raf = requestAnimationFrame(step);
+      dragging = false; /* velocity carries into the spring: rubber-band snap */
+      if (moved < 6 && performance.now() - down < 450) flip();
+      else if (Math.hypot(x, y) > 75) burst();
     }
-    card.addEventListener("pointermove", move);
+    card.addEventListener("pointermove", moveFn);
     card.addEventListener("pointerup", up);
     card.addEventListener("pointercancel", up);
   });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && raf && !dragging) settle();
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else start();
   });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) start();
+      else { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(hang);
+  }
+  render(performance.now()); start();
 })();
